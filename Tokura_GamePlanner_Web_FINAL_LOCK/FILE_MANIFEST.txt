@@ -1,0 +1,19 @@
+Tokura Game Planner Web FINAL LOCK — File Manifest
+
+.nojekyll | 0 bytes | sha256:e3b0c44298fc1c14
+QA_CHECKLIST.md | 1670 bytes | sha256:b0ec7263bb5ee7dc
+README_DEPLOY.md | 1713 bytes | sha256:57e262ee5feb9850
+REMOVE_OLD_DOCUMENTS.txt | 605 bytes | sha256:b1c92b02a3f32a7b
+assets/common.css | 4490 bytes | sha256:5fb21786e466dfb3
+assets/common.js | 273 bytes | sha256:b3481778c6214390
+documents/LINKSHIFT_Proposal.pdf | 798261 bytes | 10 pages | sha256:374b5ce882e8bf09
+documents/LINKSHIFT_Specification.pdf | 1126184 bytes | 14 pages | sha256:70b3e015f060fcaa
+documents/Taiki_Tokura_GamePlanner_Portfolio.pdf | 569434 bytes | 10 pages | sha256:ab80a5a1b5f81e61
+documents/UNCHOSEN_Proposal.pdf | 1959467 bytes | 10 pages | sha256:67e63bb0d17c747a
+documents/UNCHOSEN_Specification.pdf | 2750035 bytes | 23 pages | sha256:65f1d54a7cd5f9d3
+documents/UNLEARN_Proposal.pdf | 324263 bytes | 10 pages | sha256:5a7eadca056d4c30
+documents/UNLEARN_Specification.pdf | 799958 bytes | 23 pages | sha256:9ea10f75f5718f69
+index.html | 10512 bytes | sha256:2f223d7daa82c060
+projects/linkshift/index.html | 28924 bytes | sha256:4ca1887bb0eb94b4
+projects/unchosen/index.html | 27316 bytes | sha256:d614aa54566ea52a
+projects/unlearn/index.html | 21030 bytes | sha256:b238e521ec2ffbda

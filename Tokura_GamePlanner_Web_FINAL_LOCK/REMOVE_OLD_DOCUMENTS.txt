@@ -1,0 +1,18 @@
+最終整理で削除する旧PDF名（GitHubの documents/ に残っている場合のみ）
+
+Tokura_GamePlanner_Portfolio_v2.pdf
+UNCHOSEN_GAME_PROPOSAL_v1.0_FINAL.pdf
+UNCHOSEN_GAME_SPECIFICATION_v1.0_FINAL.pdf
+LINKSHIFT_GAME_PROPOSAL_v1.0.pdf
+LINKSHIFT_GAME_SPECIFICATION_v1.0.pdf
+UNLEARN_GAME_PROPOSAL_v1.0.pdf
+UNLEARN_GAME_SPECIFICATION_v3.0_FINAL.pdf
+
+新HTMLは以下の固定ファイル名を参照します：
+Taiki_Tokura_GamePlanner_Portfolio.pdf
+UNCHOSEN_Proposal.pdf
+UNCHOSEN_Specification.pdf
+LINKSHIFT_Proposal.pdf
+LINKSHIFT_Specification.pdf
+UNLEARN_Proposal.pdf
+UNLEARN_Specification.pdf
