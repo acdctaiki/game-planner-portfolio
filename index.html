@@ -1,31 +1,114 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="戸倉大貴 ゲームプランナーポートフォリオ。UNCHOSEN / LINKSHIFT / UNLEARN の企画・仕様・インタラクティブデモ。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ゲームプランナー志望・戸倉大貴のポートフォリオ。感情・操作・プレイヤーの学習をゲームのルールに落とし込む3企画と、チーム制作・分析改善の経験を紹介。">
+<meta name="theme-color" content="#0d1930">
 <title>Taiki Tokura | Game Planner Portfolio</title>
-<link rel="stylesheet" href="assets/common.css">
 <style>
-.portal-hero{min-height:680px;display:grid;align-items:center;position:relative;overflow:hidden;background:#fff}.portal-hero:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-120px;top:70px;background:radial-gradient(circle,rgba(40,103,199,.15),rgba(40,103,199,0) 68%)}
-.portal-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;position:relative;z-index:1}.hero-mark{height:430px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(145deg,#f8fbff,#eef4fb);position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.hero-mark .axis{position:absolute;background:#cbd9eb}.hero-mark .axis.x{left:9%;right:9%;height:1px;top:50%}.hero-mark .axis.y{top:9%;bottom:9%;width:1px;left:50%}.hero-mark .label{position:absolute;font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--muted)}.hero-mark .l1{left:8%;top:8%}.hero-mark .l2{right:8%;top:8%}.hero-mark .l3{left:8%;bottom:8%}.hero-mark .l4{right:8%;bottom:8%}
-.orbit{position:absolute;border:1px solid #9eb9de;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}.o1{width:72%;height:72%}.o2{width:50%;height:50%}.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:180px;height:180px;border-radius:50%;background:#102846;color:#fff;display:grid;place-items:center;text-align:center;padding:24px;box-shadow:0 20px 60px rgba(15,35,61,.2)}.core strong{font-size:21px;line-height:1.25}.dot{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 7px rgba(40,103,199,.12)}.d1{left:18%;top:30%}.d2{right:18%;top:32%}.d3{left:31%;bottom:14%}
-.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.project{position:relative;min-height:380px;border-radius:25px;padding:24px;color:#fff;text-decoration:none;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:.25s transform}.project:hover{transform:translateY(-4px)}.project:after{content:"";position:absolute;inset:auto -80px -120px auto;width:260px;height:260px;border:1px solid rgba(255,255,255,.18);border-radius:50%}.project h3{font-size:31px;margin:8px 0 12px}.project p{color:rgba(255,255,255,.75);margin:0}.project small{font-weight:900;letter-spacing:.1em;color:rgba(255,255,255,.7)}.p-unchosen{background:linear-gradient(145deg,#0b0f15,#25131a)}.p-link{background:linear-gradient(145deg,#071728,#0e3653)}.p-unlearn{background:linear-gradient(145deg,#17345e,#2b67b2)}.project-assets{margin-top:18px;font-size:12px;font-weight:800;letter-spacing:.04em;color:rgba(255,255,255,.62)}.project .arrowgo{font-size:14px;font-weight:900;letter-spacing:.06em;align-self:flex-end}
-.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.proof{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}.proof b{display:block;font-size:24px;margin:4px 0 8px}.proof p{color:var(--muted);margin:0}.metric{font-size:35px;font-weight:900;color:var(--blue);line-height:1}.process{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.proc{padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff}.proc strong{display:block;margin-top:4px}.proc span{font-size:12px;color:var(--blue);font-weight:900}
-@media(max-width:900px){.portal-grid,.project-grid,.proof-grid{grid-template-columns:1fr}.hero-mark{min-height:400px}.process{grid-template-columns:1fr 1fr}.portal-hero{min-height:auto;padding:80px 0}}
-@media(max-width:620px){.process{grid-template-columns:1fr}.hero-mark{height:340px}.core{width:150px;height:150px}}
+:root{color-scheme:light;--ink:#101d34;--ink2:#3f4e63;--muted:#62718a;--blue:#2763c4;--blue2:#669ff4;--navy:#0d1930;--paper:#f7f9fc;--line:#dce4ee;--white:#fff;--mint:#d9faf1;--radius:22px;--shadow:0 20px 70px rgba(20,40,75,.09)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;font-family:Inter,"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.8}
+a{color:inherit}
+a:focus-visible{outline:3px solid #f6ba5b;outline-offset:4px}
+.container{width:min(1170px,calc(100% - 48px));margin:auto}
+.skip{position:absolute;top:-90px;left:16px;padding:10px;background:white;z-index:999}.skip:focus{top:8px}
+.sitebar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.93);backdrop-filter:blur(18px);border-bottom:1px solid rgba(22,40,66,.08)}
+.navinner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.brand{font-weight:950;letter-spacing:.08em;text-decoration:none;white-space:nowrap;font-size:16px;line-height:1.25}.brand small{display:block;color:var(--blue);font-size:9px;font-weight:800;letter-spacing:.14em}
+.navlinks{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.navlinks a{font-size:12px;font-weight:850;text-decoration:none;color:var(--ink2);white-space:nowrap}.navlinks a:hover{color:var(--blue)}
+.navlinks .nav-cta{padding:9px 14px;background:var(--navy);color:white;border-radius:999px}
+.hero{padding:92px 0 104px;background:radial-gradient(circle at 89% 17%,rgba(114,167,255,.22) 0,transparent 30%),linear-gradient(160deg,#fff 0%,#eef5ff 100%);overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:1.13fr .87fr;gap:55px;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:.22em;font-weight:900;color:var(--blue);margin:0 0 14px}
+h1{font-size:clamp(36px,4.75vw,64px);line-height:1.27;letter-spacing:-.045em;margin:0 0 22px;font-weight:950}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{font-size:16px;color:var(--ink2);max-width:690px;margin:0 0 16px}
+.hero-short{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.tag{font-size:11px;border:1px solid #c9d8ea;padding:5px 11px;border-radius:999px;color:#3c5e87;background:rgba(255,255,255,.65);font-weight:800}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:29px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;background:white;border:1px solid #ced9e7;font-size:13px;font-weight:900;text-decoration:none;box-shadow:0 4px 12px rgba(15,40,75,.035)}.btn.primary{background:var(--navy);color:white;border-color:var(--navy)}.btn:hover{transform:translateY(-1px)}
+.hero-diagram{position:relative;height:440px;border-radius:32px;background:#101c33;overflow:hidden;color:white;box-shadow:0 30px 65px rgba(13,25,48,.2)}
+.diagram-glow{position:absolute;width:340px;height:340px;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(49,130,230,.34),transparent 72%);filter:blur(4px)}
+.orbit{position:absolute;border:1px solid rgba(167,208,255,.27);border-radius:50%;left:50%;top:48%;transform:translate(-50%,-50%)}.orbit.one{width:340px;height:340px}.orbit.two{width:235px;height:235px}
+.center-label{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:180px;height:180px;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(150deg,#1a417e,#0e274d);border:1px solid rgba(125,192,255,.5);box-shadow:0 15px 40px rgba(0,0,0,.2)}
+.center-label strong{font-size:17px;line-height:1.4}.center-label small{font-size:9px;letter-spacing:.18em;color:#b3d7ff;margin-top:9px}
+.d-label{position:absolute;font-size:11px;letter-spacing:.11em;font-weight:900;color:#c5d9ee;background:#142842;padding:8px 13px;border:1px solid #315279;border-radius:999px}.d-label.one{top:11%;left:10%}.d-label.two{top:21%;right:7%}.d-label.three{bottom:22%;left:6%}.d-label.four{bottom:8%;right:12%}
+.section{padding:90px 0}.section.white{background:#fff}.section.dark{background:#101e35;color:#fff}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:34px}.section-head h2{font-size:clamp(29px,3.3vw,42px);letter-spacing:-.03em;line-height:1.27;margin:0}.section-head p{max-width:540px;font-size:14px;color:var(--muted);margin:0}.section.dark .section-head p{color:#bbcce0}
+.kicker{font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--blue);margin-bottom:5px}.section.dark .kicker{color:#9bbfff}
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.project{border-radius:24px;overflow:hidden;background:#fff;box-shadow:var(--shadow);border:1px solid #e4ebf3;display:flex;flex-direction:column;min-width:0}
+.project-banner{padding:28px 24px;min-height:210px;color:white;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.project-banner:after{content:'';position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.2);border-radius:50%;right:-55px;bottom:-70px}
+.project:nth-child(1) .project-banner{background:linear-gradient(135deg,#14101c,#4b2339)}.project:nth-child(2) .project-banner{background:linear-gradient(135deg,#0b2037,#15577b)}.project:nth-child(3) .project-banner{background:linear-gradient(135deg,#123159,#3976c0)}
+.project-banner small{font-size:11px;color:#c6d2e1;letter-spacing:.12em;font-weight:900}.project-banner h3{font-size:clamp(29px,3.0vw,37px);letter-spacing:-.04em;margin:16px 0 8px;line-height:1}.project-banner p{font-size:14px;color:#e0e9f5;line-height:1.55;margin:0;max-width:240px}
+.project-main{padding:24px;display:flex;flex-direction:column;gap:15px;flex:1}
+.project-fact{padding-bottom:13px;border-bottom:1px solid #e5ebf2}.project-fact:last-of-type{border:0;padding-bottom:0}.fact-label{display:block;font-size:10px;letter-spacing:.11em;font-weight:900;color:var(--blue);margin-bottom:3px}
+.project-fact p{font-size:13px;color:var(--ink2);margin:0;line-height:1.75}
+.project-status{font-size:11px;padding:9px 12px;background:#f2f6fc;border-radius:10px;color:#4c617b;font-weight:700}
+.project-link{display:block;margin-top:auto;text-decoration:none;font-size:13px;text-align:center;padding:11px 12px;border:1px solid #cad8e8;color:var(--blue);border-radius:12px;font-weight:900}.project-link:hover{background:#eef5ff}
+.evidence-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.evidence{padding:25px;border-radius:22px;border:1px solid var(--line);background:#fff}
+.evidence small{font-size:10px;letter-spacing:.14em;font-weight:900;color:var(--blue)}.evidence h3{font-size:23px;line-height:1.36;margin:10px 0 12px;letter-spacing:-.03em}.evidence p{font-size:13px;color:var(--ink2);margin:0}.metric{font-size:29px;color:var(--blue);font-weight:950;line-height:1.15;margin:9px 0}
+.provenance{font-size:12px;line-height:1.85;color:#64738b;margin-top:17px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.process-step{border:1px solid #496079;border-radius:16px;padding:20px;background:#182b46}.process-step small{font-size:11px;color:#83b5f6;font-weight:900}.process-step h3{font-size:17px;margin:7px 0 10px}.process-step p{font-size:12px;color:#b8c9df;line-height:1.75;margin:0}
+.docs-wrap{display:grid;grid-template-columns:1fr 1fr;gap:17px}.doc-card{border:1px solid var(--line);border-radius:20px;padding:25px;background:#fff;min-width:0}
+.doc-card small{font-size:11px;font-weight:900;color:var(--blue)}.doc-card h3{font-size:23px;margin:8px 0 5px;line-height:1.3}.doc-card p{font-size:13px;color:var(--muted);margin:0 0 15px}.doc-card a{font-size:13px;font-weight:800;color:var(--blue)}
+.doc-list{display:grid;gap:10px}.doc-list a{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #e9eef5;text-decoration:none}.doc-list a:last-child{border:0}.doc-list a:hover{color:#123c91}
+.note{padding:18px 22px;margin-top:24px;border-left:3px solid #6b9be3;background:#f0f6fd;font-size:13px;line-height:1.8;color:#3e5874}
+footer{background:#101e35;color:#a9bbd3;padding:32px 0;font-size:12px}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-inner a{color:#cce1ff}
+@media(max-width:1000px){.hero-inner{gap:26px}.navlinks{gap:10px}.section-head{display:block}.section-head p{margin-top:16px}.project-grid{gap:12px}.project-main{padding:18px}}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr}.hero{padding:65px 0 70px}.hero-diagram{height:330px;max-width:640px;width:100%;margin:auto}.orbit.one{width:290px;height:290px}.orbit.two{width:205px;height:205px}.project-grid{grid-template-columns:1fr}.project{display:grid;grid-template-columns:.84fr 1.16fr}.project-banner{min-height:100%;padding:24px}.project-main{padding:24px}.evidence-grid{grid-template-columns:1fr 1fr}.process-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.container{width:min(100% - 32px,1170px)}.navinner{min-height:64px;align-items:flex-start;padding:12px 0;flex-direction:column;gap:10px}.navlinks{width:100%;justify-content:space-between;gap:9px}.navlinks a{font-size:10px}.navlinks .nav-cta{padding:5px 9px}.hero{padding:50px 0 63px}h1{font-size:clamp(34px,9vw,45px)}.lead{font-size:14px}.hero-diagram{height:330px}.d-label{font-size:9px;padding:6px 9px}.d-label.one{left:4%}.d-label.two{right:3%}.d-label.three{left:3%;bottom:14%}.d-label.four{right:4%;bottom:4%}.center-label{width:147px;height:147px}.center-label strong{font-size:15px}.orbit.one{width:270px;height:270px}.orbit.two{width:185px;height:185px}.section{padding:62px 0}.section-head h2{font-size:30px}.project{display:flex}.project-banner{min-height:175px}.project-main{padding:20px}.evidence-grid,.docs-wrap,.process-grid{grid-template-columns:1fr}.doc-card{padding:20px}.footer-inner{display:block}.footer-inner span{display:block;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
-<header class="sitebar"><div class="container sitebar-inner"><a class="sitebrand" href="./">TAIKI TOKURA <span>/ GAME PLANNER</span></a><nav class="sitenav" aria-label="Primary"><a href="#projects">PROJECTS</a><a href="#proofs">EXPERIENCE</a><a href="#process">PROCESS</a><a class="nav-cta" href="documents/Taiki_Tokura_GamePlanner_Portfolio.pdf" target="_blank" rel="noopener">PORTFOLIO PDF ↗</a></nav></div></header>
+<header class="sitebar"><div class="container navinner"><a class="brand" href="./">TAIKI TOKURA<small>GAME PLANNER PORTFOLIO</small></a><nav class="navlinks" aria-label="サイト内メニュー"><a href="#projects">PROJECTS</a><a href="#work">EXPERIENCE</a><a href="#process">PROCESS</a><a class="nav-cta" href="documents/Taiki_Tokura_GamePlanner_Portfolio.pdf" target="_blank" rel="noopener">PDFを見る ↗</a></nav></div></header>
 <main id="main">
-<section class="portal-hero"><div class="container portal-grid"><div><div class="kicker">Game Planner Portfolio / 2026</div><h1>体験を決め、<br>遊べる仕組みへ。</h1><p class="lead">プレイヤーが「自分で生きた」と感じられる体験を起点に、「感情」「入力」「プレイヤー行動」という3つの観点から、ゲームシステムと仕様を設計しています。各企画では、Webデモ・企画書・仕様書まで制作しています。</p><div class="tags"><span class="tag">Experience First</span><span class="tag">System Design</span><span class="tag">Analysis</span><span class="tag">Validation</span><span class="tag">Improvement</span></div><div class="btn-row" style="margin-top:22px"><a class="btn primary" href="#projects">3つの企画を見る</a><a class="btn" href="documents/Taiki_Tokura_GamePlanner_Portfolio.pdf" target="_blank" rel="noopener">ポートフォリオPDF</a></div></div><div class="hero-mark" aria-hidden="true"><div class="axis x"></div><div class="axis y"></div><div class="orbit o1"></div><div class="orbit o2"></div><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div><div class="core"><strong>EXPERIENCE<br>→ SYSTEM</strong></div><span class="label l1">EMOTION</span><span class="label l2">INPUT</span><span class="label l3">BEHAVIOR</span><span class="label l4">VALIDATE</span></div></div></section>
-<section id="projects"><div class="container"><div class="section-head"><h2>THREE PROJECTS</h2><p>異なる3つの設計対象から、「面白さがどこで生まれるか」を考えたゲーム企画です。各企画ページでは、Webデモ・企画書・仕様書までご覧いただけます。興味を持った企画からご覧ください。</p></div><div class="project-grid"><a class="project p-unchosen" href="projects/unchosen/"><div><small>01 / EMOTION → SYSTEM</small><h3>UNCHOSEN</h3><p>選択するゲームではない。選んだあとを生きるゲーム。選ばなかった未来との再会と、Rewriteの代償で「選択の重み」をルール化する。</p><div class="project-assets">Webデモ / 企画書 / 仕様書</div></div><div class="arrowgo">企画を見る →</div></a><a class="project p-link" href="projects/linkshift/"><div><small>02 / INPUT → TACTICS</small><h3>LINKSHIFT</h3><p>誰を使うかだけでなく「誰から使うか」を戦術にする。一筆スワイプ、共通状態、SHIFTで順番そのものを判断へ変える。</p><div class="project-assets">Webデモ / 企画書 / 仕様書</div></div><div class="arrowgo">企画を見る →</div></a><a class="project p-unlearn" href="projects/unlearn/"><div><small>03 / BEHAVIOR → GROWTH</small><h3>UNLEARN</h3><p>減るのはボタン。増えるのは判断。プレイヤーの癖を分析し、得意な解法を外すことで別の見方を自力で発見させる。</p><div class="project-assets">Webデモ / 企画書 / 仕様書</div></div><div class="arrowgo">企画を見る →</div></a></div></div></section>
-<section id="proofs" style="background:#fff"><div class="container"><div class="section-head"><h2>企画以外でも、<br>同じ思考で改善する。</h2><p>ゲーム企画だけでなく、チーム制作・ゲーム分析・クラブ運営でも「目的を決める → 問題を分ける → 構造を変える → 結果を見る」を繰り返してきました。</p></div><div class="proof-grid"><div class="proof"><div class="num">TEAM PROJECT / QUESTUDY</div><b>企画 → 協働</b><p>学習時間をEXP・バトル力に変換する学習RPG。企画意図を実装担当が扱える構造へ整理し、プロトタイプ化。</p></div><div class="proof"><div class="num">GAME ANALYSIS</div><b>分析 → 原則</b><p>『ゼルダの伝説 時のオカリナ』を、ACT / LEARN / REMEMBERの構造から「当事者性」が生まれる仕組みとして分析。</p></div><div class="proof"><div class="num">TEAM DESIGN / VOLLEYBALL</div><div class="metric">30% → 60%</div><p>約35名のクラブを運営。約20試合の動画から返球位置を分析し、速攻可能位置への返球率を約6か月で改善。</p></div></div></div></section>
-<section id="process"><div class="container"><div class="section-head"><h2>MY PLANNING<br>PROCESS</h2><p>アイデアから始めるのではなく、届けたい体験と失敗しうる点を先に置く。詳細資料では、この流れを入力・状態・判定・UI・QAまで落としています。</p></div><div class="process"><div class="proc"><span>01 EXPERIENCE</span><strong>何を感じてほしいか</strong></div><div class="proc"><span>02 PROBLEM</span><strong>何が体験を邪魔するか</strong></div><div class="proc"><span>03 SYSTEM</span><strong>どんなルールなら成立するか</strong></div><div class="proc"><span>04 VALIDATE</span><strong>失敗しうる点をどう確かめるか</strong></div><div class="proc"><span>05 IMPROVE</span><strong>結果から何を変えるか</strong></div></div><div class="notice" style="margin-top:18px"><strong>ゲームだからこそ生まれる「当事者性」を、より多くのプレイヤーへ。</strong></div></div></section>
-<section id="docs" style="background:#fff"><div class="container"><div class="section-head"><h2>PORTFOLIO</h2><p>10ページのポートフォリオPDFでは、3企画に加えてQuestudy、ゲーム分析、クラブ運営、スキルと企画プロセスをまとめています。</p></div><div class="docs"><a class="doc" href="documents/Taiki_Tokura_GamePlanner_Portfolio.pdf" target="_blank" rel="noopener"><small>10 PAGES</small><h3>Game Planner Portfolio ↗</h3><p>戸倉大貴 / 企画設計・システム設計・分析・改善</p></a><div class="card"><div class="num">PROJECT DOCUMENTS</div><h3>企画書・仕様書</h3><p>各プロジェクトページから、Proposal / Specificationを直接開けます。</p></div></div></div></section>
-</main>
-<footer><div class="container footer-inner"><span>© 2026 Taiki Tokura / Game Planner Portfolio</span><div class="project-switch"><a href="projects/unchosen/">UNCHOSEN</a><a href="projects/linkshift/">LINKSHIFT</a><a href="projects/unlearn/">UNLEARN</a></div></div></footer>
-<script src="assets/common.js"></script>
+<section class="hero"><div class="container hero-inner"><div>
+<p class="eyebrow">GAME PLANNER PORTFOLIO / 2026</p>
+<h1>「自分で選んだ」が、<br><em>心に残る体験</em>を生む。</h1>
+<p class="lead">私は、プレイヤーが自ら操作し、判断し、その結果を受け止めることで生まれる感情を、ゲームのルールとして設計したいと考えています。</p>
+<p class="lead">感情を生む選択、順番が生む戦術、癖を手放すことで生まれる学び。3つの企画を、Webデモ・企画書・仕様書という異なる形で表現しました。</p>
+<div class="hero-short"><span class="tag">Experience Design</span><span class="tag">System Planning</span><span class="tag">Specification</span><span class="tag">Validation Planning</span></div>
+<div class="btn-row"><a class="btn primary" href="#projects">企画作品を見る →</a><a class="btn" href="documents/Taiki_Tokura_GamePlanner_Portfolio.pdf" target="_blank" rel="noopener">ポートフォリオPDF ↗</a></div>
+</div><div class="hero-diagram" aria-label="感情から体験設計、仕様設計、検証へ進める企画の考え方"><div class="diagram-glow"></div><div class="orbit one"></div><div class="orbit two"></div><div class="center-label"><strong>EXPERIENCE<br>→ SYSTEM</strong><small>GAME DESIGN</small></div><div class="d-label one">EMOTION</div><div class="d-label two">INPUT</div><div class="d-label three">DECISION</div><div class="d-label four">VALIDATION</div></div></div></section>
+<section class="section" id="projects"><div class="container"><div class="section-head"><div><div class="kicker">01 / PROJECTS</div><h2>3つの企画で、<br>異なる「面白さ」を設計する。</h2></div><p>どれも完成した商用ゲームではなく、ゲームシステムのアイデアを仕様化し、要点をWebデモで確かめられる形にした企画作品です。</p></div>
+<div class="project-grid">
+<article class="project"><div class="project-banner"><small>01 / EMOTION &amp; CONSEQUENCE</small><div><h3>UNCHOSEN</h3><p>選んだあとを、生きる。</p></div></div><div class="project-main">
+<div class="project-fact"><span class="fact-label">届けたい体験</span><p>選ばなかった未来と再会したとき、自分の選択に重みを感じる。</p></div>
+<div class="project-fact"><span class="fact-label">設計した仕組み</span><p>故郷か仲間かを選ぶ→結果と再会する→記憶・感情・絆を代償にRewriteできる。</p></div>
+<div class="project-fact"><span class="fact-label">今後確かめたいこと</span><p>「やり直すのが正解」にならず、迷いと責任感が生まれるか。</p></div>
+<div class="project-status">Webデモ：1ケースの状態遷移を実装 ／ アクションRPG本編：構想・仕様段階</div>
+<a class="project-link" href="projects/unchosen/">UNCHOSENを詳しく見る →</a></div></article>
+<article class="project"><div class="project-banner"><small>02 / INPUT &amp; TACTICS</small><div><h3>LINKSHIFT</h3><p>つなぐ順番が、戦い方を変える。</p></div></div><div class="project-main">
+<div class="project-fact"><span class="fact-label">届けたい体験</span><p>好きなキャラクターを使いながら、局面ごとに組み合わせを考える楽しさ。</p></div>
+<div class="project-fact"><span class="fact-label">設計した仕組み</span><p>3人を一筆でつなぐ操作に、順番と戦況を変える意味を持たせる。</p></div>
+<div class="project-fact"><span class="fact-label">今後確かめたいこと</span><p>正解順の暗記ではなく、状況を見て順番を変えたくなるか。</p></div>
+<div class="project-status">Webデモ：順番と状態を試す操作例 ／ RPG本編：構想・仕様段階</div>
+<a class="project-link" href="projects/linkshift/">LINKSHIFTを詳しく見る →</a></div></article>
+<article class="project"><div class="project-banner"><small>03 / HABIT &amp; GROWTH</small><div><h3>UNLEARN</h3><p>減るのはボタン。増えるのは判断。</p></div></div><div class="project-main">
+<div class="project-fact"><span class="fact-label">届けたい体験</span><p>使い慣れた能力を手放すことで、自分のプレイの幅が広がる。</p></div>
+<div class="project-fact"><span class="fact-label">設計した仕組み</span><p>複数解が成立する場面から癖を分析し、能力を外したあとに別解を発見させる。</p></div>
+<div class="project-fact"><span class="fact-label">今後確かめたいこと</span><p>不自由さがストレスだけで終わらず、学びと達成感に変わるか。</p></div>
+<div class="project-status">Webデモ：学び直しの流れを簡略化 ／ アクションゲーム本編：構想・仕様段階</div>
+<a class="project-link" href="projects/unlearn/">UNLEARNを詳しく見る →</a></div></article>
+</div></div></section>
+<section class="section white" id="work"><div class="container"><div class="section-head"><div><div class="kicker">02 / EXPERIENCE</div><h2>企画だけで終わらせず、<br>人とデータで改善する。</h2></div><p>ゲーム企画以外の経験でも、「目的を明確にする → 課題を分解する → 改善を試す」という姿勢を大切にしてきました。</p></div>
+<div class="evidence-grid"><article class="evidence"><small>TEAM PROJECT / QUESTUDY</small><h3>企画を、チームで作れる形へ。</h3><p>学習時間を経験値などに変換する学習RPGのチーム制作。ゲーム企画と仕様書を担当し、画面構成はメンバーと共同で検討。企画意図を他の担当者に共有する経験を積みました。</p></article>
+<article class="evidence"><small>GAME ANALYSIS</small><h3>遊んだ感覚を、構造に分解。</h3><p>『ゼルダの伝説 時のオカリナ』を題材に、操作・学習・記憶の流れを分析。「自分で冒険した」と感じる仕組みを言語化し、企画の判断基準として活用しています。</p></article>
+<article class="evidence"><small>TEAM DESIGN / VOLLEYBALL</small><div class="metric">30% → 60%</div><h3>課題を数値化して改善。</h3><p>約35人のバレーボールクラブを創設・運営。約20試合の映像分析をもとに、速攻へつなげられる位置への返球率を約30%から約60%に改善しました。</p></article></div>
+<p class="provenance">※チーム制作・クラブ運営の経験はゲーム本編の実装実績とは区別して掲載しています。各企画ページのWebデモは、ゲーム全体の完成版ではありません。</p>
+</div></section>
+<section class="section dark" id="process"><div class="container"><div class="section-head"><div><div class="kicker">03 / PLANNING PROCESS</div><h2>「面白そう」を、<br>他の人と検討できる仕様に。</h2></div><p>企画書は着想だけでなく、入力・状態・結果・想定リスクまで共有できることを重視しています。</p></div>
+<div class="process-grid"><div class="process-step"><small>01 / EXPERIENCE</small><h3>体験を定義する</h3><p>誰に、どんな感情や判断を体験してほしいかを言葉にする。</p></div><div class="process-step"><small>02 / SYSTEM</small><h3>ルールにする</h3><p>入力・状態・条件・結果を整理し、選択と体験をつなぐ。</p></div><div class="process-step"><small>03 / PROTOTYPE</small><h3>触れる形にする</h3><p>Web上の操作例で、仕組みの流れを共有できるようにする。</p></div><div class="process-step"><small>04 / VALIDATE</small><h3>検証課題を示す</h3><p>まだ未検証の体験を明記し、何を確かめるべきか整理する。</p></div></div></div></section>
+<section class="section" id="documents"><div class="container"><div class="section-head"><div><div class="kicker">04 / DOCUMENTS</div><h2>企画書と仕様書で、<br>設計の中身まで見せる。</h2></div><p>概要はトップで、操作例は作品ページで、詳細はPDFで。読む人の時間に合わせて深掘りできる構成です。</p></div>
+<div class="docs-wrap"><div class="doc-card"><small>PORTFOLIO PDF / 10 PAGES</small><h3>全体ポートフォリオ</h3><p>3企画・Questudy・分析・クラブ運営・制作方針の概要。</p><a href="documents/Taiki_Tokura_GamePlanner_Portfolio.pdf" target="_blank" rel="noopener">ポートフォリオPDFを開く ↗</a></div>
+<div class="doc-card"><small>PROJECT DOCUMENTS / 6 PDFS</small><h3>3作品の企画書・仕様書</h3><div class="doc-list"><a href="documents/UNCHOSEN_Proposal.pdf" target="_blank" rel="noopener">UNCHOSEN 企画書 <span>↗</span></a><a href="documents/UNCHOSEN_Specification.pdf" target="_blank" rel="noopener">UNCHOSEN 仕様書 <span>↗</span></a><a href="documents/LINKSHIFT_Proposal.pdf" target="_blank" rel="noopener">LINKSHIFT 企画書 <span>↗</span></a><a href="documents/LINKSHIFT_Specification.pdf" target="_blank" rel="noopener">LINKSHIFT 仕様書 <span>↗</span></a><a href="documents/UNLEARN_Proposal.pdf" target="_blank" rel="noopener">UNLEARN 企画書 <span>↗</span></a><a href="documents/UNLEARN_Specification.pdf" target="_blank" rel="noopener">UNLEARN 仕様書 <span>↗</span></a></div></div></div>
+<div class="note"><strong>制作段階について：</strong>Webデモで確認できるのは個々のシステムの操作例です。完成した三人称アクションゲーム・RPGではありません。プレイテストによる「面白さの実証」と、今後検証したい仮説も区別して説明しています。</div>
+</div></section>
+</main><footer><div class="container footer-inner"><span>© 2026 Taiki Tokura · Game Planner Portfolio</span><span><a href="#projects">作品一覧へ戻る ↑</a></span></div></footer>
 </body></html>
