@@ -1,573 +1,177 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="LINKSHIFT — 好きな3人を一筆でつなぎ、戦況に合わせて『誰からつなぐか』を変えるスワイプ連携型リアルタイムRPG。">
-<title>LINKSHIFT | Taiki Tokura Game Planner Portfolio</title>
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="LINKSHIFT｜誰からつなぐかで戦い方が変わる。ゲームプランナー志望・戸倉大貴によるスワイプ連携型リアルタイムRPGの企画、仕様、インタラクティブなルール検証デモ。">
+<title>LINKSHIFT｜Game Planner Portfolio</title>
 <style>
-:root{
-  --bg:#07111f;
-  --panel:#0d1b2b;
-  --panel2:#102235;
-  --line:#243a50;
-  --text:#f4f7fb;
-  --muted:#a9b8c7;
-  --cyan:#2fd0ef;
-  --pink:#ff6c83;
-  --yellow:#ffc857;
-  --violet:#a98cff;
-  --green:#6de0b0;
-  --radius:20px;
-  --shadow:0 20px 70px rgba(0,0,0,.30);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  color:var(--text);
-  background:
-    radial-gradient(circle at 75% 10%, rgba(47,208,239,.09), transparent 28rem),
-    radial-gradient(circle at 20% 45%, rgba(169,140,255,.06), transparent 34rem),
-    var(--bg);
-  font-family: Inter, "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, system-ui, sans-serif;
-  line-height:1.7;
-}
-a{color:inherit}
-button{font:inherit}
-.wrap{width:min(1160px, calc(100% - 40px)); margin:auto}
-nav{
-  position:sticky; top:0; z-index:40;
-  backdrop-filter: blur(18px);
-  background:rgba(7,17,31,.78);
-  border-bottom:1px solid rgba(255,255,255,.06);
-}
-.navin{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{font-weight:900;letter-spacing:.08em}
-.brand span{color:var(--cyan)}
-.navlinks{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--muted)}
-.navlinks a{text-decoration:none}
-.navlinks a:hover{color:var(--text)}
-.pill{
-  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
-  padding:10px 15px;border:1px solid var(--line);border-radius:999px;
-  text-decoration:none;background:rgba(255,255,255,.03)
-}
-.hero{padding:92px 0 54px}
-.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
-h1{font-size:clamp(54px,10vw,118px);line-height:.9;margin:12px 0 20px;letter-spacing:-.055em}
-.hero h2{font-size:clamp(25px,4vw,47px);line-height:1.25;margin:0 0 18px;max-width:920px}
-.hero p{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:760px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}
-.hero-card{
-  background:linear-gradient(180deg,rgba(16,34,53,.9),rgba(9,23,38,.93));
-  border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow)
-}
-.route-preview{display:flex;align-items:center;gap:10px;justify-content:center;margin:22px 0}
-.mini-char{
-  width:88px;height:88px;border-radius:50%;display:grid;place-items:center;
-  font-size:28px;font-weight:900;border:2px solid currentColor;background:#0a1726
-}
-.fire{color:var(--pink)} .sword{color:var(--yellow)} .shadow{color:var(--violet)}
-.arrow{color:var(--cyan);font-size:30px}
-.finish{
-  margin-top:16px;border:1px solid rgba(47,208,239,.35);
-  background:rgba(47,208,239,.07);border-radius:14px;padding:14px 18px;text-align:center
-}
-.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
-.tag{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:13px}
-section{padding:76px 0}
-.section-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:36px;margin-bottom:32px}
-.section-head h2{font-size:clamp(31px,5vw,58px);line-height:1.05;margin:0;letter-spacing:-.035em}
-.section-head p{margin:0;color:var(--muted);font-size:17px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:rgba(13,27,43,.72);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.card h3{margin:0 0 8px;font-size:20px}
-.card p{margin:0;color:var(--muted)}
-.number{font-size:13px;color:var(--cyan);font-weight:900;letter-spacing:.1em}
-.demo-shell{
-  background:linear-gradient(180deg,rgba(13,27,43,.95),rgba(7,17,31,.98));
-  border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow)
-}
-.demo-top{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.scenes{display:flex;gap:8px;flex-wrap:wrap}
-.scene-btn{
-  appearance:none;border:1px solid var(--line);background:#0b1928;color:var(--muted);
-  border-radius:999px;padding:9px 13px;cursor:pointer
-}
-.scene-btn.active{color:var(--text);border-color:var(--cyan);box-shadow:0 0 0 3px rgba(47,208,239,.08)}
-.demo-body{display:grid;grid-template-columns:1.1fr .9fr}
-.arena{position:relative;min-height:500px;padding:28px;border-right:1px solid var(--line);overflow:hidden}
-.boss{
-  border:1px solid var(--line);background:rgba(255,255,255,.025);
-  border-radius:17px;padding:16px 18px;margin-bottom:24px
-}
-.boss-row{display:flex;justify-content:space-between;gap:16px;align-items:center}
-.bossname{font-weight:900;font-size:22px}
-.bar{height:8px;background:#172a3e;border-radius:99px;overflow:hidden;margin-top:8px}
-.bar > span{display:block;height:100%;border-radius:99px}
-.hp > span{width:58%;background:var(--pink)} .brk > span{width:76%;background:var(--yellow)}
-.warning{margin-top:12px;color:#ff9daf;font-weight:800}
-.state-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.state-chip{padding:5px 9px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted)}
-.trace-zone{position:relative;height:225px;margin-top:24px}
-#traceSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.characters{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);align-items:center}
-.char-wrap{text-align:center;z-index:2}
-.char{
-  width:112px;height:112px;border-radius:50%;margin:auto;display:grid;place-items:center;
-  font-size:38px;font-weight:900;background:#0a1726;border:2px solid currentColor;
-  box-shadow:0 0 0 8px rgba(255,255,255,.015);cursor:pointer;touch-action:none;
-  transition:.2s transform,.2s box-shadow
-}
-.char:hover{transform:translateY(-3px)}
-.char.selected{box-shadow:0 0 0 8px rgba(47,208,239,.10), 0 0 32px rgba(47,208,239,.2)}
-.char-label{margin-top:12px;font-weight:800}
-.char-sub{font-size:12px;color:var(--muted)}
-.demo-hint{font-size:13px;color:var(--muted);text-align:center;margin-top:7px}
-.side{padding:28px}
-.side h3{font-size:26px;margin:0 0 6px}
-.goal{color:var(--cyan);font-weight:900;letter-spacing:.08em}
-.result-box{margin-top:22px;border-top:1px solid var(--line);padding-top:22px}
-.action-list{display:grid;gap:10px;margin-top:12px}
-.action{
-  border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02)
-}
-.action strong{display:block}
-.action small{color:var(--muted)}
-.result-title{font-size:20px;font-weight:900}
-.result-note{color:var(--muted)}
-.good{color:var(--green)}
-.reset{
-  margin-top:18px;border:1px solid var(--line);background:#0c1c2d;color:var(--text);
-  border-radius:12px;padding:10px 14px;cursor:pointer
-}
-.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.route-card{border:1px solid var(--line);border-radius:20px;padding:22px;background:rgba(13,27,43,.62)}
-.route-card .route{font-size:21px;font-weight:900;margin:9px 0}
-.route-card .intent{font-size:12px;letter-spacing:.12em;color:var(--cyan);font-weight:900}
-.states{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.state{padding:18px 14px;border:1px solid var(--line);border-radius:17px;background:rgba(13,27,43,.55)}
-.state strong{display:block;font-size:19px}
-.state span{font-size:12px;color:var(--muted)}
-.flow{display:flex;align-items:stretch;gap:10px}
-.flow .step{flex:1;border:1px solid var(--line);border-radius:17px;padding:18px;background:rgba(13,27,43,.55)}
-.flow .sep{display:grid;place-items:center;color:var(--cyan)}
-.docs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.doc{
-  display:block;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:24px;
-  background:rgba(13,27,43,.6);transition:.2s transform,.2s border
-}
-.doc:hover{transform:translateY(-3px);border-color:var(--cyan)}
-.doc small{color:var(--cyan);font-weight:900}
-.doc h3{margin:6px 0;font-size:24px}
-.doc p{margin:0;color:var(--muted)}
-footer{padding:40px 0 64px;border-top:1px solid rgba(255,255,255,.06);color:var(--muted);font-size:14px}
-.notice{padding:14px 16px;border-left:3px solid var(--cyan);background:rgba(47,208,239,.05);color:var(--muted)}
-@media (max-width:900px){
-  .hero-grid,.section-head,.demo-body{grid-template-columns:1fr}
-  .arena{border-right:0;border-bottom:1px solid var(--line)}
-  .grid3,.routes{grid-template-columns:1fr}
-  .states{grid-template-columns:repeat(2,1fr)}
-  .flow{display:grid;grid-template-columns:1fr}
-  .flow .sep{display:none}
-  .docs{grid-template-columns:1fr}
-  .navlinks a:not(.pill){display:none}
-}
-@media (max-width:620px){
-  .wrap{width:min(100% - 24px,1160px)}
-  .hero{padding-top:62px}
-  .hero-card{padding:20px}
-  .mini-char{width:68px;height:68px}
-  .arena,.side{padding:18px}
-  .char{width:86px;height:86px;font-size:30px}
-  .states{grid-template-columns:1fr}
-}
+:root{color-scheme:dark;--bg:#07111f;--surface:#0d1b2b;--surface2:#102237;--line:#263e53;--ink:#f3f8ff;--muted:#abbdcf;--cyan:#45dcf3;--blue:#5e9cff;--pink:#ff7e9a;--yellow:#ffcc6d;--violet:#b69eff;--green:#70e4bd;--radius:20px;--shadow:0 24px 70px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 Inter,"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;overflow-wrap:anywhere}button{font:inherit}a{color:inherit}button,a{touch-action:manipulation}a:focus-visible,button:focus-visible{outline:3px solid #ffcc6d;outline-offset:4px}
+.container{width:min(1160px,calc(100% - 48px));margin:auto}.skip{position:absolute;left:10px;top:-60px;z-index:200;background:#fff;color:#07111f;padding:8px 16px}.skip:focus{top:8px}
+nav{position:sticky;top:0;z-index:30;background:rgba(7,17,31,.93);backdrop-filter:blur(16px);border-bottom:1px solid #1b3146}nav .nav-inner{height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-size:19px;font-weight:950;letter-spacing:.09em;text-decoration:none;white-space:nowrap}.logo span{color:var(--cyan)}.navlinks{display:flex;gap:23px;align-items:center;flex-wrap:wrap}.navlinks a{text-decoration:none;color:var(--muted);font-size:12px;letter-spacing:.05em;font-weight:800}.navlinks .nav-pill{color:var(--ink);border:1px solid var(--line);padding:8px 16px;border-radius:999px}.navlinks a:hover{color:var(--cyan)}
+.hero{background:radial-gradient(ellipse at 81% 25%,#17456544,transparent 40%),linear-gradient(160deg,#091727 10%,#07111f 90%);padding:100px 0 84px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1fr .96fr;gap:56px;align-items:center}.eyebrow,.kicker{color:var(--cyan);font-size:11px;letter-spacing:.21em;font-weight:950}.hero h1{font-size:clamp(60px,8.8vw,112px);letter-spacing:-.06em;line-height:.98;margin:14px 0 22px;font-weight:950}.hero h2{font-size:clamp(27px,3.4vw,46px);line-height:1.34;letter-spacing:-.025em;margin:0 0 22px}.hero p{color:#c3d2e1;font-size:16px;max-width:650px}.accent{color:var(--cyan)}.tags{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0}.tag{border:1px solid #31516b;background:#0b2034;padding:5px 11px;border-radius:999px;color:#c6d7e7;font-size:11px;font-weight:750}.hero-buttons{display:flex;gap:10px;flex-wrap:wrap}.btn-link{border:1px solid #36536a;padding:12px 17px;text-decoration:none;border-radius:12px;font-weight:900;font-size:13px}.btn-link.primary{border-color:var(--cyan);background:var(--cyan);color:#04121b}.btn-link:hover{transform:translateY(-2px)}
+.hero-vis{position:relative;border:1px solid #294c65;border-radius:27px;background:radial-gradient(circle at 49% 42%,#174c70 0%,#0d2237 36%,#091626 75%);min-height:425px;overflow:hidden;box-shadow:var(--shadow)}.hero-vis:after{content:"";position:absolute;inset:16px;border:1px solid #51779328;border-radius:17px;pointer-events:none}.gridlines{position:absolute;inset:0;background-image:linear-gradient(#9dceec0a 1px,transparent 1px),linear-gradient(90deg,#9dceec0a 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(circle,#000 30%,transparent 90%)}.arc{position:absolute;border:1px solid #8de6ff5b;border-radius:50%;width:340px;height:340px;left:50%;top:45%;transform:translate(-50%,-50%)}.arc.sm{width:260px;height:260px;border-color:#ffffff2c}.node-row{position:absolute;top:37%;left:8%;right:8%;display:flex;justify-content:space-between;align-items:center;gap:8px}.node{width:102px;height:102px;display:grid;place-items:center;border-radius:50%;border:2px solid currentColor;background:#091829;box-shadow:0 0 34px #33b9e614;font-weight:1000;font-size:34px}.node.fire{color:var(--pink)}.node.sword{color:var(--yellow)}.node.shadow{color:var(--violet)}.node.arrow{width:27px;height:auto;border:0;background:none;font-size:28px;color:var(--cyan)}.node-txt{font-weight:800;text-align:center;margin-top:10px;font-size:13px}.hero-bottom{position:absolute;left:7%;right:7%;bottom:32px;text-align:center;font-size:12px;color:#b5d2eb;border-top:1px solid #31506c;padding-top:20px}.hero-bottom strong{display:block;color:var(--cyan);font-size:23px;letter-spacing:.05em}
+section{padding:88px 0}.section-alt{background:#0a1928}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:30px}.section-head h2{font-size:clamp(30px,3.7vw,48px);line-height:1.2;letter-spacing:-.025em;margin:3px 0 0}.section-head p{max-width:525px;color:var(--muted);font-size:14px;margin:0}.section-head .kicker{display:block;margin-bottom:7px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{border:1px solid var(--line);background:var(--surface);padding:22px;border-radius:18px}.feature h3{margin:7px 0;font-size:20px}.feature p{color:var(--muted);font-size:13px;margin:0}
+.demo-shell{border:1px solid #395c76;background:var(--surface);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}.demo-header{padding:23px 26px;border-bottom:1px solid var(--line);display:flex;gap:15px;justify-content:space-between;align-items:center;flex-wrap:wrap}.demo-header h3{margin:5px 0 0;font-size:22px}.scenario-tabs{display:flex;flex-wrap:wrap;gap:7px}.scene-btn{cursor:pointer;background:#10273b;color:#bcd0df;border:1px solid #34526b;border-radius:999px;font-weight:750;font-size:12px;padding:9px 14px}.scene-btn.active,.scene-btn[aria-pressed="true"]{border-color:var(--cyan);background:#0d3b51;color:#fff;box-shadow:inset 0 0 0 1px #34bfd34b}.scene-btn:hover{border-color:#76e9fb}
+.demo-grid{display:grid;grid-template-columns:1.04fr .96fr}.arena{padding:25px;border-right:1px solid var(--line)}.detail{padding:25px;background:#0b1b2b}.enemy{border:1px solid #3e5769;background:#0a1928;border-radius:17px;padding:17px}.enemy-header{display:flex;gap:12px;justify-content:space-between;align-items:center}.enemy-title{font-size:21px;font-weight:950;line-height:1.4}.enemy-sub{font-size:12px;color:#bfd2e3;text-align:right}.meter{margin-top:11px}.meter-head{display:flex;justify-content:space-between;font-size:11px;color:#c1d2e1}.track{margin-top:4px;border-radius:100px;height:9px;background:#223548;overflow:hidden}.track>span{height:100%;display:block;transition:width .25s ease}.track.hp>span{background:linear-gradient(90deg,#ee7792,#ff9f83)}.track.break>span{background:linear-gradient(90deg,#e6ad52,#ffe28b)}.alerts{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.alert-tag{padding:4px 9px;background:#1b2b3e;border:1px solid #3b4e65;border-radius:999px;font-size:11px;color:#cfdae5}.alert-tag.warning{color:#ffbcbe;border-color:#9e535b}.status-note{color:#d1e1f3;background:#17354a;border-left:3px solid var(--cyan);border-radius:3px;padding:12px 15px;font-size:13px;margin:16px 0}
+.order-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:21px 0 11px}.order-head strong{font-size:13px}.order-head small{color:var(--muted)}.input-zone{border:1px dashed #3b5c74;border-radius:17px;position:relative;padding:18px 7px 15px;background:#081a2b;touch-action:none}.input-zone svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.char-row{display:flex;justify-content:space-around;gap:4px;position:relative;z-index:2}.char-slot{flex:1;text-align:center;min-width:0}.char-button{width:clamp(68px,8.5vw,100px);height:clamp(68px,8.5vw,100px);border:2px solid currentColor;border-radius:50%;background:#091e32;color:var(--ink);font-weight:950;font-size:27px;cursor:pointer;touch-action:none;display:block;margin:0 auto}.char-button[data-char="mira"]{color:var(--pink)}.char-button[data-char="kai"]{color:var(--yellow)}.char-button[data-char="rei"]{color:var(--violet)}.char-button.chosen{box-shadow:0 0 0 7px #45dcf32f;transform:scale(.98)}.char-name{font-weight:900;margin-top:10px}.char-role{font-size:11px;color:var(--muted)}.hint{font-size:12px;color:var(--muted);margin-top:11px}.order-slot{padding:12px 14px;background:#0b2538;border:1px solid #31546b;border-radius:12px;margin-top:13px;display:flex;justify-content:space-between;gap:10px;font-size:13px}.order-slot strong{color:var(--cyan)}.order-slot span{color:#c8dceb}.button-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.action-btn{border:1px solid #42647f;border-radius:11px;padding:10px 14px;color:var(--ink);background:#152d41;font-size:13px;font-weight:900;cursor:pointer}.action-btn.primary{border-color:var(--cyan);background:var(--cyan);color:#062033}.action-btn.safety{border-color:#ffae76;background:#47332c;color:#ffe6ce}.action-btn:disabled{cursor:not-allowed;opacity:.4}.action-btn:not(:disabled):hover{filter:brightness(1.15)}
+.detail-label{font-size:11px;font-weight:950;color:var(--cyan);letter-spacing:.14em}.detail h4{font-size:24px;line-height:1.3;margin:8px 0}.detail p{font-size:13px;color:#bcd0e1}.info-table{border-collapse:collapse;width:100%;margin:20px 0 8px;font-size:12px}.info-table td{border-bottom:1px solid #2c4256;padding:9px 3px}.info-table td:first-child{color:#9bb5ce;width:36%}.value{color:#e3f4ff;font-weight:800}.timeline{margin:19px 0;border:1px solid #294e66;border-radius:14px;padding:13px 15px;background:#081a2b}.timeline-heading{display:flex;justify-content:space-between;font-size:12px;color:#e5f4ff}.step-dots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.step-dot{border:1px solid #37516b;border-radius:7px;padding:7px 5px;text-align:center;font-size:11px;color:#879db0}.step-dot.done{background:#133d48;border-color:#45dcf3;color:#b5faff}.step-dot.next{border-color:#ffcf73;color:#ffe2a9}.log{display:grid;gap:8px;margin-top:12px;max-height:290px;overflow-y:auto}.log-entry{padding:10px 12px;border:1px solid #294054;background:#10263a;border-radius:12px;font-size:12px}.log-entry strong{display:block;color:#f4faff}.log-entry span{color:#bfd0e1}.log-entry.finish{border-color:#268d91;background:#0b3c43}.log-entry.critical{border-color:#9c6b4c;background:#342820}.footnote{font-size:11px;color:#8fa7bf;margin:16px 0 0}.live-status{background:#123149;border-radius:9px;padding:10px 12px;font-size:12px;color:#d9f4ff}.live-status.warning{background:#493129;color:#ffe1cf}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.route-card{padding:23px;border:1px solid #39566c;border-radius:19px;background:#0e2234}.route-card .intent{font-size:11px;font-weight:1000;letter-spacing:.15em;color:var(--cyan)}.route-card h3{font-size:21px;margin:8px 0}.route-card p{margin:0;color:#b5c7d8;font-size:13px}.route-effect{font-weight:800;color:#e5f6ff;font-size:13px;margin-top:12px}.system-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.diagram{border:1px solid #2f536e;border-radius:20px;background:#10283b;padding:24px}.diagram h3{margin:4px 0 15px;font-size:24px}.diagram p{font-size:13px;color:var(--muted)}.states{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.state-item{border:1px solid #345771;background:#0d2436;padding:14px 12px;border-radius:13px}.state-item strong{display:block;font-size:17px}.state-item small{color:var(--muted)}.phase-flow{display:flex;gap:10px;align-items:stretch}.phase-flow .unit{flex:1;border:1px solid #30516b;border-radius:13px;background:#0e253a;padding:17px}.unit b{display:block}.unit small{color:var(--muted)}.unit .n{color:var(--cyan);font-weight:950;font-size:12px}.arrow-right{display:grid;place-items:center;color:var(--cyan);font-size:22px}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:16px}.doc-link{border:1px solid #35607c;background:#0e263a;padding:25px;border-radius:18px;text-decoration:none;transition:.2s transform}.doc-link:hover{transform:translateY(-3px);border-color:var(--cyan)}.doc-link small{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:.12em}.doc-link h3{font-size:24px;margin:7px 0}.doc-link p{color:var(--muted);font-size:13px;margin:0}.disclosure{margin-top:22px;border:1px solid #2f4b61;padding:18px;border-radius:13px;color:#c0d2e1;font-size:12px}.footer{padding:34px 0 70px;border-top:1px solid #203648;font-size:12px;color:#a9bdd0}.footer a{margin-left:10px}
+@media(max-width:940px){.hero-grid,.demo-grid,.system-grid{grid-template-columns:1fr}.hero{padding:70px 0}.hero-vis{min-height:360px}.arena{border-right:0;border-bottom:1px solid var(--line)}.section-head{display:block}.section-head p{margin-top:16px}.features,.routes{grid-template-columns:1fr}.states{grid-template-columns:repeat(3,1fr)}.navlinks a:not(.nav-pill){display:none}}
+@media(max-width:640px){.container{width:min(100% - 26px,1160px)}section{padding:62px 0}.hero h1{font-size:clamp(48px,12vw,70px)}.hero-grid{gap:32px}.hero-vis{min-height:300px}.node{width:68px;height:68px;font-size:25px}.node.arrow{font-size:21px}.hero-bottom{bottom:18px}.hero-bottom strong{font-size:17px}.demo-header,.arena,.detail{padding:16px}.demo-header h3{font-size:19px}.scenario-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.scene-btn{padding:9px 7px;font-size:11px}.char-button{width:clamp(64px,22vw,85px);height:clamp(64px,22vw,85px)}.char-role{font-size:10px}.states{grid-template-columns:1fr 1fr}.phase-flow{display:grid;grid-template-columns:1fr}.arrow-right{display:none}.docs{grid-template-columns:1fr}.enemy-header{align-items:start}.enemy-title{font-size:18px}.enemy-sub{font-size:11px}.button-row .action-btn{flex:1 0 40%;font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
-<nav>
-  <div class="wrap navin">
-    <a class="brand" href="../../" style="text-decoration:none">LINK<span>SHIFT</span></a>
-    <div class="navlinks">
-      <a href="../../">TOP</a>
-      <a href="#play">PLAY</a>
-      <a href="#system">SYSTEM</a>
-      <a href="#loop">LOOP</a>
-      <a class="pill" href="#docs">資料</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow">企画 / モバイル</div>
-      <h1>LINKSHIFT</h1>
-      <h2>つなぐ順番が、<br>戦い方を変える。</h2>
-      <p>好きな3人を一筆でつなぎ、戦況に合わせて連携を組み替える。誰からつなぐかで、同じ3人の戦い方が変わるスワイプ連携型リアルタイムRPG。</p>
-      <div class="meta">
-        <span class="tag">Mobile</span><span class="tag">1人用</span><span class="tag">Real-time RPG</span>
-        <span class="tag">1戦：約1〜3分</span><span class="tag">3人編成</span>
-      </div>
-    </div>
-    <div class="hero-card">
-      <div class="eyebrow">One Stroke / Link Finish</div>
-      <div class="route-preview">
-        <div>
-          <div class="mini-char fire">炎</div><div style="text-align:center;margin-top:8px">ミラ</div>
-        </div>
-        <div class="arrow">→</div>
-        <div>
-          <div class="mini-char sword">剣</div><div style="text-align:center;margin-top:8px">カイ</div>
-        </div>
-        <div class="arrow">→</div>
-        <div>
-          <div class="mini-char shadow">影</div><div style="text-align:center;margin-top:8px">レイ</div>
-        </div>
-      </div>
-      <div style="text-align:center;color:var(--muted)">炎印 → 炎突進斬り → 浮遊 → 空中追撃</div>
-      <div class="finish"><strong>LINK FINISH</strong><br><small>2・3人目が連続SHIFTした場合のみ、3人目がFINISH</small></div>
-    </div>
-  </div>
-</header>
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <h2>好きなキャラが増えるほど、<br>「つながり方」が増える。</h2>
-      <p>新しいキャラクターとの出会いを、単なる強さの更新だけで終わらせない。「このキャラを手に入れた。次は、誰とつないでみよう？」という発見を、キャラクターを集める楽しさにする。</p>
-    </div>
-    <div class="grid3">
-      <div class="card"><div class="number">01 / CHARACTER</div><h3>好きだから使いたい</h3><p>見た目・人物像・役割を入り口に、まずキャラクターそのものへ愛着を持つ。</p></div>
-      <div class="card"><div class="number">02 / CONNECTION</div><h3>誰とつなぐか試したい</h3><p>状態の「残す / 利用する」を介して、手持ちキャラクター同士の接続を発見する。</p></div>
-      <div class="card"><div class="number">03 / JUDGEMENT</div><h3>今はこの順番にしたい</h3><p>敵の予兆・耐性・BREAK・残存状態を見て、同じ3人の順番を変える。</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="play">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>PLAYABLE<br>ORDER DEMO</h2>
-      <p>Web上でLINKSHIFTの核だけを疑似体験できます。3人をドラッグして通過するか、3人を順番にタップしてください。正解順は表示しません。先に「何を狙うか」を決めてから、自分で順番を選びます。</p>
-    </div>
-    <div class="demo-shell">
-      <div class="demo-top">
-        <div>
-          <div class="eyebrow">赫翼竜 VALGAS / Fixed Party</div>
-          <strong>ミラ・カイ・レイの3人で固定</strong>
-        </div>
-        <div class="scenes">
-          <button class="scene-btn active" data-scene="break">BREAK目前</button>
-          <button class="scene-btn" data-scene="burst">撃破圏</button>
-          <button class="scene-btn" data-scene="setup">次フェーズ目前</button>
-        </div>
-      </div>
-      <div class="demo-body">
-        <div class="arena">
-          <div class="boss">
-            <div class="boss-row"><span class="bossname">赫翼竜 VALGAS</span><span id="sceneLabel">翼装甲あり / 獄炎の予兆中</span></div>
-            <div class="bar hp"><span></span></div>
-            <div class="bar brk"><span></span></div>
-            <div class="warning" id="warning">BREAK到達まであと少し。味方HPに余裕、敵HPは多い。</div>
-            <div class="state-chips">
-              <span class="state-chip">翼装甲</span><span class="state-chip">炎耐性：ダメージ軽減</span><span class="state-chip">予兆中</span>
-            </div>
-          </div>
-
-          <div class="trace-zone" id="traceZone">
-            <svg id="traceSvg" viewBox="0 0 900 225" preserveAspectRatio="none">
-              <polyline id="traceLine" fill="none" stroke="#2fd0ef" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
-            </svg>
-            <div class="characters">
-              <div class="char-wrap">
-                <div class="char fire" data-char="mira">炎</div>
-                <div class="char-label">ミラ</div><div class="char-sub">炎印を残す</div>
-              </div>
-              <div class="char-wrap">
-                <div class="char sword" data-char="kai">剣</div>
-                <div class="char-label">カイ</div><div class="char-sub">浮遊を残す</div>
-              </div>
-              <div class="char-wrap">
-                <div class="char shadow" data-char="rei">影</div>
-                <div class="char-label">レイ</div><div class="char-sub">標的を残す</div>
-              </div>
-            </div>
-          </div>
-          <div class="demo-hint">3人を一筆で通過 / タップでも操作できます。3人目まで選ぶと自動で解決します。</div>
-        </div>
-
-        <aside class="side">
-          <div class="eyebrow">DECIDE / 目的候補</div>
-          <h3 id="goalTitle">BREAKに価値がある局面</h3>
-          <div id="goalText" class="result-note">装甲破壊まであと少し。最大火力より、BREAK蓄積を取る判断に価値があります。</div>
-
-          <div class="result-box">
-            <div class="goal" id="routeGoal">ROUTE / 未選択</div>
-            <div class="result-title" id="routeText">3人の順番を選んでください。</div>
-            <div class="action-list" id="actions"></div>
-            <p class="result-note" id="resultNote">表示される判断目的は、編成・戦況によって変化します。この編成ではBURST / BREAK / SETUPを中心に比較します。</p>
-            <button class="reset" id="resetBtn">RESET ROUTE</button>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="system">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>順番が、<br>狙いを変える。</h2>
-      <p>固定3人でも3! = 6通り。LINKSHIFTではルートを「正解」として固定せず、BURST / BREAK / SETUPなど何を優先するかを順番で表現します。</p>
-    </div>
-    <div class="routes">
-      <div class="route-card"><div class="intent">BURST</div><div class="route">ミラ → カイ → レイ</div><p>炎印 → 炎突進斬り → 浮遊 → 空中追撃。レイのLINK FINISHで火力を集中。</p></div>
-      <div class="route-card"><div class="intent">BREAK</div><div class="route">レイ → ミラ → カイ</div><p>標的 → 一点爆炎 → 炎印 → 炎突進斬り。カイのLINK FINISHでBREAKを蓄積。</p></div>
-      <div class="route-card"><div class="intent">SETUP</div><div class="route">カイ → レイ → ミラ</div><p>浮遊 → 空中追撃 → 標的 → 一点爆炎。ミラが炎印を残し、次の一筆の起点へ。</p></div>
-    </div>
-    <div class="notice" style="margin-top:16px">常にLINK FINISHを狙うことが正解ではありません。最大連携の火力が、即応性や「次の一筆への準備」を常に上回らない設計にします。</div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <h2>「状態」を、<br>共通言語にする。</h2>
-      <p>専用ペアを増やすのではなく、Character → State → Character で接続を設計。前のキャラクターが残した状態を次のキャラクターが利用してSHIFTします。</p>
-    </div>
-    <div class="states">
-      <div class="state"><strong>炎印</strong><span>属性連携</span></div>
-      <div class="state"><strong>浮遊</strong><span>空中連携</span></div>
-      <div class="state"><strong>崩し</strong><span>防御破壊 / BREAK</span></div>
-      <div class="state"><strong>標的</strong><span>単体集中</span></div>
-      <div class="state"><strong>加護</strong><span>継続支援</span></div>
-    </div>
-    <div class="flow" style="margin-top:18px">
-      <div class="step"><div class="number">01</div><strong>残す</strong><br><span style="color:var(--muted)">1人目が状態を付与</span></div>
-      <div class="sep">→</div>
-      <div class="step"><div class="number">02</div><strong>利用する</strong><br><span style="color:var(--muted)">2人目がSHIFT</span></div>
-      <div class="sep">→</div>
-      <div class="step"><div class="number">03</div><strong>連続で利用</strong><br><span style="color:var(--muted)">3人目もSHIFTするとLINK FINISH</span></div>
-      <div class="sep">→</div>
-      <div class="step"><div class="number">NEXT</div><strong>持ち越す</strong><br><span style="color:var(--muted)">残った状態はDuration内なら次の一筆へ</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="loop">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>新しい出会いが、<br>持っているキャラを使い直す理由になる。</h2>
-      <p>新キャラは上位性能だけで差別化せず、同じ状態でも、付与方法・利用方法・条件・FINISHを変える。新しい1人が、既存キャラクターとの接続を更新します。</p>
-    </div>
-    <div class="flow">
-      <div class="step"><div class="number">MEET</div><strong>キャラと出会う</strong></div>
-      <div class="sep">→</div>
-      <div class="step"><div class="number">BUILD</div><strong>好きな3人を組む</strong></div>
-      <div class="sep">→</div>
-      <div class="step"><div class="number">BATTLE</div><strong>戦況で順番を変える</strong></div>
-      <div class="sep">→</div>
-      <div class="step"><div class="number">DISCOVER</div><strong>新しい接続を見つける</strong></div>
-      <div class="sep">→</div>
-      <div class="step"><div class="number">GROW</div><strong>育成し、再び試す</strong></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <h2>先に、面白さを<br>検証する。</h2>
-      <p>6人・5状態・1ボス・3フェーズ・45–90秒のVertical Sliceで、「6通りを覚えたか」ではなく「今はこの順番」と自分で変えたくなったかを確かめます。</p>
-    </div>
-    <div class="grid3">
-      <div class="card"><div class="number">TEST 01</div><h3>順番を変えたくなるか</h3><p>条件を変えた再戦で、選んだ順番とその理由を記録。</p></div>
-      <div class="card"><div class="number">TEST 02</div><h3>複数の良い判断があるか</h3><p>同じ局面で、異なる利点を持つ2通り以上を比較。</p></div>
-      <div class="card"><div class="number">TEST 03</div><h3>考えた結果が快感になるか</h3><p>LINK FINISHの成立条件・狙い・成功した理由を確認。</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="docs">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>資料</h2>
-      <p>Webでは体験の核を触れる形で見せ、詳細な企画意図・仕様・検証方法はPDFに分離しています。</p>
-    </div>
-    <div class="docs">
-      <a class="doc" href="../../documents/LINKSHIFT_Proposal.pdf" target="_blank" rel="noopener">
-        <small>10 PAGES</small><h3>企画書 v1.0 ↗</h3>
-        <p>コンセプト、ORDER DESIGN、VALGAS戦、キャラクター収集、長期運営、検証計画。</p>
-      </a>
-      <a class="doc" href="../../documents/LINKSHIFT_Specification.pdf" target="_blank" rel="noopener">
-        <small>14 PAGES</small><h3>仕様書 v1.0 ↗</h3>
-        <p>入力、状態データ、SHIFT判定、LINK FINISH、キャラクターデータ、QA、Vertical Slice。</p>
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    LINKSHIFT / Game Planner Portfolio Project — 戸倉 大貴 · <a href="../../" style="color:inherit">TOP</a> · <a href="../unchosen/" style="color:inherit">UNCHOSEN</a> · <a href="../unlearn/" style="color:inherit">UNLEARN</a>
-  </div>
-</footer>
-
+<a href="#main" class="skip">本文へ移動</a>
+<nav><div class="container nav-inner"><a href="../../" class="logo">LINK<span>SHIFT</span></a><div class="navlinks"><a href="../../">TOP</a><a href="#concept">CONCEPT</a><a href="#play">DEMO</a><a href="#system">SYSTEM</a><a class="nav-pill" href="#docs">企画書・仕様書</a></div></div></nav>
+<main id="main">
+<header class="hero"><div class="container hero-grid"><div><div class="eyebrow">GAME PLANNER PROJECT / MOBILE RPG</div><h1>LINK<span class="accent">SHIFT</span></h1><h2>つなぐ順番が、<br>戦い方を変える。</h2><p>好きな3人を一筆でつなぐ。敵の予兆・残存状態・HP・BREAKを読み、<strong>「今は誰から使うか」</strong>を決めるスワイプ連携型リアルタイムRPG。</p><div class="tags"><span class="tag">Mobile</span><span class="tag">1 Player</span><span class="tag">1 Battle 1–3 min / 仮</span><span class="tag">3 Characters</span><span class="tag">Concept + Rule Prototype</span></div><div class="hero-buttons"><a class="btn-link primary" href="#play">連携デモを試す →</a><a class="btn-link" href="#docs">企画書・仕様書</a></div></div><div class="hero-vis" aria-label="ミラ・カイ・レイを順番につなぐコンセプト図"><div class="gridlines"></div><div class="arc"></div><div class="arc sm"></div><div class="node-row"><div><div class="node fire">炎</div><div class="node-txt">01 ミラ</div></div><div class="node arrow">→</div><div><div class="node sword">剣</div><div class="node-txt">02 カイ</div></div><div class="node arrow">→</div><div><div class="node shadow">影</div><div class="node-txt">03 レイ</div></div></div><div class="hero-bottom"><strong>LINK FINISH</strong>2人目と3人目が連続SHIFTしたときだけ成立</div></div></div></header>
+<section id="concept"><div class="container"><div class="section-head"><div><span class="kicker">PLAYER PROMISE</span><h2>誰を使うか。<br>誰から使うか。</h2></div><p>新キャラの価値を強さの数字だけにしない。キャラの役割と状態の組み合わせから新しい連携が生まれ、同じ手持ちの3人でも戦況に応じた判断が変わる。</p></div><div class="features"><article class="feature"><div class="kicker">01 / CHARACTER</div><h3>好きなキャラで組む</h3><p>役割・能力・人物像を入り口に、好きな3人を選ぶ。</p></article><article class="feature"><div class="kicker">02 / ORDER</div><h3>一筆で順番を決める</h3><p>技を直接選ぶのではなく、行動をつなぐ順番を選ぶ。</p></article><article class="feature"><div class="kicker">03 / JUDGEMENT</div><h3>戦況で組み替える</h3><p>一度の選択で終わらず、持ち越した状態も次の一筆へ。</p></article></div></div></section>
+<section id="play" class="section-alt"><div class="container"><div class="section-head"><div><span class="kicker">INTERACTIVE / SYSTEM MODEL</span><h2>今は、どの順番で<br>つなぎますか？</h2></div><p>同じ3人で4つの戦況を比較。キャラを3人順にタップ、または指でなぞって選択。連携を1行動ずつ解決し、状態・SHIFT・FINISHの成立と、中断の価値を確認できます。</p></div><div class="demo-shell"><div class="demo-header"><div><span class="kicker">BOSS / 赫翼竜 VALGAS</span><h3>3人固定：ミラ・カイ・レイ</h3></div><div class="scenario-tabs" role="group" aria-label="戦闘状況を選択"><button class="scene-btn active" data-scene="break" aria-pressed="true">BREAK目前</button><button class="scene-btn" data-scene="burst" aria-pressed="false">撃破圏</button><button class="scene-btn" data-scene="setup" aria-pressed="false">次フェーズ</button><button class="scene-btn" data-scene="danger" aria-pressed="false">予兆割り込み</button></div></div>
+<div class="demo-grid"><div class="arena"><div class="enemy"><div class="enemy-header"><strong class="enemy-title">赫翼竜 VALGAS</strong><span id="scene-sub" class="enemy-sub">翼装甲あり / 炎耐性あり</span></div><div class="meter"><div class="meter-head"><span>敵HP（仮想）</span><strong id="enemy-hp-val">72%</strong></div><div class="track hp"><span id="enemy-hp-bar" style="width:72%"></span></div></div><div class="meter"><div class="meter-head"><span>BREAK蓄積（仮想）</span><strong id="break-val">85%</strong></div><div class="track break"><span id="break-bar" style="width:85%"></span></div></div><div class="alerts"><span class="alert-tag">翼装甲</span><span class="alert-tag">炎耐性：ダメージ軽減</span><span class="alert-tag warning" id="telegraph-tag">予兆あり / 時間は仮</span></div></div>
+<div id="scene-description" class="status-note">装甲破壊が近い。火力を重ねるか、BREAKを優先するか。</div>
+<div class="order-head"><strong>01 — 一筆で順番を選ぶ</strong><small>各キャラ1回 / 3人固定</small></div>
+<div id="input-zone" class="input-zone"><svg id="order-svg" aria-hidden="true" viewBox="0 0 500 145" preserveAspectRatio="none"><polyline id="order-line" fill="none" stroke="#45dcf3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="char-row"><div class="char-slot"><button type="button" class="char-button" data-char="mira" aria-label="ミラを次に選択">炎</button><div class="char-name">ミラ</div><div class="char-role">炎印 / 属性</div></div><div class="char-slot"><button type="button" class="char-button" data-char="kai" aria-label="カイを次に選択">剣</button><div class="char-name">カイ</div><div class="char-role">浮遊 / 剣</div></div><div class="char-slot"><button type="button" class="char-button" data-char="rei" aria-label="レイを次に選択">影</button><div class="char-name">レイ</div><div class="char-role">標的 / 影</div></div></div></div>
+<div class="hint">クリック・タップでも選べます。3人揃うまで確定されません。これは実戦のスワイプ操作を簡略化したデモです。</div>
+<div class="order-slot"><strong>選択順</strong><span id="selected-order" aria-live="polite">未選択 → 未選択 → 未選択</span></div>
+<div class="button-row"><button id="start-btn" class="action-btn primary" disabled>連携を開始</button><button id="step-btn" class="action-btn" disabled>次の行動を解決</button><button id="brace-btn" class="action-btn safety" disabled>中断防御を試す</button><button id="reset-btn" class="action-btn">やり直す</button></div>
+<p class="footnote">中断防御は仕様書v2.0の<span style="color:var(--yellow)">未確定候補</span>。Webでは判断結果をクリックで比較します。ゲーム本編で想定する長押し0.35秒・軽減率50%は仮値で、実装やプレイテストの実績ではありません。</p>
+</div><aside class="detail" aria-label="連携判定結果"><div class="detail-label">TACTICAL DECISION</div><h4 id="decision-title">まず戦況を確認する</h4><p id="decision-desc">BREAK／BURST／SETUPには、それぞれ利点があります。正解順を画面が先に指示することはありません。</p>
+<table class="info-table"><tbody><tr><td>選択ルート</td><td class="value" id="intent-value">未入力</td></tr><tr><td>完了行動</td><td class="value" id="actions-done">0 / 3</td></tr><tr><td>SHIFT判定</td><td class="value" id="shifts-value">未実行</td></tr><tr><td>LINK FINISH</td><td class="value" id="finish-value">未判定</td></tr><tr><td>残存状態</td><td class="value" id="states-value">なし</td></tr></tbody></table>
+<div class="timeline"><div class="timeline-heading"><strong>TIME / 概念タイムライン</strong><span id="time-val">t = 0.00s</span></div><div class="step-dots"><div class="step-dot" id="dot-1">ACTION 1</div><div class="step-dot" id="dot-2">ACTION 2</div><div class="step-dot" id="dot-3">ACTION 3</div></div><div id="timing-note" class="footnote">行動1回＝1.0秒、状態持続＝4.0秒の説明用仮値。</div></div>
+<div id="live-status" class="live-status" role="status" aria-live="polite">3人の順番を選択してください。</div><div class="log" id="action-log" aria-label="各行動の判定ログ"></div><p class="footnote">画面内のHP・BREAK・時間・状態消費は、ルール理解のための仮想データです。ゲーム本編の戦闘処理・AI・アクションは未実装です。</p>
+</aside></div></div></div></section>
+<section id="system"><div class="container"><div class="section-head"><div><span class="kicker">ROUTE DESIGN</span><h2>同じ3人でも、<br>目的が変わる。</h2></div><p>ゲームの「正解ルート」を固定せず、戦況と状態の組合せで比較する。同じボスでも、敵HP・味方HP・BREAK・次フェーズの状態で優先順位が変わる。</p></div><div class="routes"><article class="route-card"><div class="intent">BURST / 決着</div><h3>ミラ → カイ → レイ</h3><p>炎印をカイが利用。浮遊をレイが利用して2・3人目がSHIFT。火力を重ねて決着を狙う。</p><div class="route-effect">得る：連続SHIFT・レイFINISH</div></article><article class="route-card"><div class="intent">BREAK / 装甲</div><h3>レイ → ミラ → カイ</h3><p>標的から一点爆炎、炎印から炎突進斬りへ。BREAK蓄積を優先する。</p><div class="route-effect">得る：連続SHIFT・カイFINISH</div></article><article class="route-card"><div class="intent">SETUP / 次の一筆</div><h3>カイ → レイ → ミラ</h3><p>浮遊から空中追撃、標的から一点爆炎へ。最後に残る炎印を次の連携の起点にする。</p><div class="route-effect">得る：炎印の持ち越し機会</div></article></div></div></section>
+<section class="section-alt"><div class="container"><div class="section-head"><div><span class="kicker">STATE / RESOLUTION</span><h2>「状態」を、<br>キャラ共通の言葉に。</h2></div><p>前の行動が残した状態を次のキャラが利用。行動開始時に有効性を判定し、行動が完了したときだけ消費・効果・新しい状態を確定する案を示します。</p></div><div class="states"><div class="state-item"><strong>炎印</strong><small>属性連携</small></div><div class="state-item"><strong>浮遊</strong><small>空中追撃</small></div><div class="state-item"><strong>崩し</strong><small>防御破壊</small></div><div class="state-item"><strong>標的</strong><small>集中攻撃</small></div><div class="state-item"><strong>加護</strong><small>継続支援</small></div></div><div class="system-grid" style="margin-top:18px"><div class="diagram"><div class="kicker">FIXED / FINISH RULE</div><h3>2・3人目が連続SHIFT</h3><p>1人目が持越し状態でSHIFTしても、FINISH成立数には含めない。途中で状態が失効すれば通常技で処理し、無理にSHIFTさせない。</p><div class="phase-flow"><div class="unit"><div class="n">ACTION 1</div><b>通常 / SHIFT</b><small>状態を残す</small></div><div class="arrow-right">→</div><div class="unit"><div class="n">ACTION 2</div><b>SHIFT</b><small>状態を利用</small></div><div class="arrow-right">→</div><div class="unit"><div class="n">ACTION 3</div><b>SHIFT + FINISH</b><small>連続成立だけ</small></div></div></div><div class="diagram"><div class="kicker">PROVISIONAL / INTERRUPTION</div><h3>予兆への緊急対応</h3><p>3人の行動に2〜4秒かかるなら、連携中の予兆攻撃へ対応できず理不尽な被弾が起こり得る。後続行動を破棄して防御する候補を、採用しないケースと比較する。</p><p><strong style="color:var(--yellow)">未確定：</strong>中断の長押し0.35秒と50%軽減は仮仕様。乱用が最適にならないか確認が必要。</p></div></div></div></section>
+<section><div class="container"><div class="section-head"><div><span class="kicker">DESIGN SCOPE</span><h2>実装できていることと、<br>検証したいこと。</h2></div><p>採用選考向けの提出物として、動作の証明と今後の設計を混同しない。Webデモはルールの状態遷移を理解するための試作です。</p></div><div class="features"><article class="feature"><div class="kicker">IMPLEMENTED / WEB</div><h3>操作できるルールデモ</h3><p>3人の順番選択、6通りの連携、状態の消費・付与、FINISH成立、持越し、危険予兆時の中断比較。</p></article><article class="feature"><div class="kicker">DESIGNED / GAME</div><h3>ゲーム本編は構想段階</h3><p>実際のリアルタイム戦闘、敵AI、演出、6人編成、バランス調整、最終的な長押し防御操作は未実装。</p></article><article class="feature"><div class="kicker">TEST TARGET</div><h3>これから検証する</h3><p>順番を変えたくなるか、連携時間は妥当か、中断判断が楽しいか、FINISH独占にならないか。</p></article></div></div></section>
+<section id="docs" class="section-alt"><div class="container"><div class="section-head"><div><span class="kicker">DOCUMENTS / REVIEW v2.0</span><h2>企画の魅力と、<br>成立条件を読む。</h2></div><p>企画書には「誰にどんな体験を届けるか」、仕様書には「どう動き、どこを検証するか」をまとめています。どちらも試作・レビュー版です。</p></div><div class="docs"><a class="doc-link" href="../../documents/LINKSHIFT_Proposal.pdf" target="_blank" rel="noopener"><small>GAME PROPOSAL v2.0 / 10 PAGES</small><h3>企画書を開く ↗</h3><p>一筆の戦術判断、BURST・BREAK・SETUP、予兆リスク、ターゲットと検証方針。</p></a><a class="doc-link" href="../../documents/LINKSHIFT_Specification.pdf" target="_blank" rel="noopener"><small>GAME SPECIFICATION v2.0 / 14 PAGES</small><h3>仕様書を開く ↗</h3><p>入力と時間、状態の期限、SHIFT／FINISH判定、防御中断候補、UI、QA・未検証論点。</p></a></div><div class="disclosure"><strong>制作状況の注記：</strong>Webは戦闘の操作・状態遷移を説明するモデルであり、完成したRPGやプレイヤーテスト済みのゲームではありません。画面内の数値は例示用仮値。企画書v2.0・仕様書v2.0もレビュー版で、未確定仕様は確定事項と区別しています。</div></div></section>
+</main><footer class="footer"><div class="container">© 2026 Taiki Tokura · LINKSHIFT / Game Planner Portfolio　 <a href="../../">TOP</a><a href="../unchosen/">UNCHOSEN</a><a href="../unlearn/">UNLEARN</a></div></footer>
 <script>
-const chars = {
-  mira:{name:"ミラ", icon:"炎", produces:"炎印", consumes:["浮遊","標的"],
-        shiftNames:{"浮遊":"メテオ","標的":"一点爆炎"}, finish:"属性・範囲"},
-  kai:{name:"カイ", icon:"剣", produces:"浮遊", consumes:["炎印","崩し"],
-       shiftNames:{"炎印":"炎突進斬り","崩し":"装甲砕き"}, finish:"破甲重点"},
-  rei:{name:"レイ", icon:"影", produces:"標的", consumes:["浮遊","崩し"],
-       shiftNames:{"浮遊":"空中追撃","崩し":"弱点刺突"}, finish:"集中火力"}
+"use strict";
+const CHARS={
+ mira:{name:"ミラ",state:"炎印",use:["浮遊","標的"],moves:{"浮遊":"メテオ","標的":"一点爆炎"}},
+ kai:{name:"カイ",state:"浮遊",use:["炎印","崩し"],moves:{"炎印":"炎突進斬り","崩し":"装甲砕き"}},
+ rei:{name:"レイ",state:"標的",use:["浮遊","崩し"],moves:{"浮遊":"空中追撃","崩し":"弱点刺突"}}
 };
-const routeIntent = {
-  "mira-kai-rei":{intent:"BURST", note:"レイのLINK FINISHで火力を集中するルート。"},
-  "rei-mira-kai":{intent:"BREAK", note:"カイのLINK FINISHでBREAK蓄積を重視するルート。"},
-  "kai-rei-mira":{intent:"SETUP", note:"ミラが炎印を残し、次の一筆の起点を作るルート。"}
+const ROUTES={"mira-kai-rei":"BURST","rei-mira-kai":"BREAK","kai-rei-mira":"SETUP"};
+const SCENES={
+ break:{name:"BREAK目前",hp:72,br:85,ally:82,sub:"翼装甲あり / 炎耐性あり",desc:"装甲破壊が近い。火力を重ねるか、BREAKを優先するか。",goal:"BREAK蓄積",why:"BREAKを先に通せば敵の攻撃機会を減らせる可能性がある。"},
+ burst:{name:"撃破圏",hp:16,br:28,ally:24,sub:"敵HP低下 / 味方HP低下",desc:"あと一押しで撃破が狙える。装甲破壊を待つよりBURSTが価値を持つ局面。",goal:"BURST火力",why:"味方HPが低く、次の予兆前に決着する価値が大きい。"},
+ setup:{name:"次フェーズ",hp:76,br:33,ally:84,sub:"耐性変化まであと一歩",desc:"耐性が変わる次フェーズに向けて、次の一筆の起点を残す。",goal:"SETUP / 持越し",why:"今の攻撃力より、次に有効な状態を残す価値がある。"},
+ danger:{name:"予兆割り込み",hp:63,br:60,ally:49,sub:"連携途中で獄炎が発生",desc:"時刻0.4秒で予兆開始、2.4秒で着弾する仮想例。連携を続けるか中断するかを比較。",goal:"生存 vs FINISH",why:"中断しない場合、3人目の途中で攻撃を受ける仮想条件。",attackAt:2.4}
 };
-const scenes = {
-  break:{
-    label:"翼装甲あり / 獄炎の予兆中",
-    warning:"BREAK到達まであと少し。味方HPに余裕、敵HPは多い。",
-    title:"BREAKに価値がある局面",
-    text:"装甲破壊まであと少し。最大火力より、BREAK蓄積を取る判断に価値があります。",
-    fav:"BREAK"
-  },
-  burst:{
-    label:"翼装甲あり / 獄炎の予兆中",
-    warning:"BREAK到達は遠い。味方HPは低い、敵は撃破圏内。",
-    title:"BURSTに価値がある局面",
-    text:"BREAKより決着を優先。炎耐性はダメージ軽減であり無効ではないため、耐性込みの撃破見込みを比較します。",
-    fav:"BURST"
-  },
-  setup:{
-    label:"翼装甲あり / 獄炎の予兆中",
-    warning:"味方HPに余裕。敵HPは多く、次フェーズが近い。",
-    title:"SETUPに価値がある局面",
-    text:"今の火力より、耐性変化後に使える起点を残す判断に価値があります。",
-    fav:"SETUP"
-  }
-};
-let selected = [];
-let isTracing = false;
-let currentScene = "break";
-
-const charEls = [...document.querySelectorAll(".char")];
-const traceZone = document.getElementById("traceZone");
-const line = document.getElementById("traceLine");
-const actionsEl = document.getElementById("actions");
-const routeGoal = document.getElementById("routeGoal");
-const routeText = document.getElementById("routeText");
-const resultNote = document.getElementById("resultNote");
-
-function centerOf(el){
-  const r = el.getBoundingClientRect();
-  const zr = traceZone.getBoundingClientRect();
-  return {x:r.left-zr.left+r.width/2, y:r.top-zr.top+r.height/2};
+const DURATION=4.0,ACTION_TIME=1.0,BRACE_TIME=.35;
+const byId=id=>document.getElementById(id);
+let game,dragging=false;
+function initGame(scene="break",carry=null){
+ game={scene,order:[],index:0,time:carry?carry.time:0,states:carry?carry.states.map(s=>({...s})):[],logs:[],shifts:[],finish:false,phase:"building",hit:false,brace:false,carry:!!carry};
+ document.querySelectorAll(".char-button").forEach(b=>b.classList.remove("chosen"));
+ document.querySelectorAll(".scene-btn").forEach(b=>{let v=b.dataset.scene===scene;b.classList.toggle("active",v);b.setAttribute("aria-pressed",String(v))});
+ render();
 }
-function renderTrace(){
-  const pts = selected.map(id => {
-    const el = document.querySelector(`.char[data-char="${id}"]`);
-    const p = centerOf(el);
-    const zr = traceZone.getBoundingClientRect();
-    return `${p.x/zr.width*900},${p.y/zr.height*225}`;
-  });
-  line.setAttribute("points", pts.join(" "));
+function liveStates(){return game.states.filter(s=>s.expires>game.time+1e-7)}
+function routeType(){return ROUTES[game.order.join("-")]||"FLEX"}
+function renderLine(){
+ const box=byId("input-zone").getBoundingClientRect();
+ if(!box.width)return;
+ let pts=game.order.map(id=>{let rect=document.querySelector(`[data-char="${id}"].char-button`).getBoundingClientRect();return `${((rect.left+rect.width/2-box.left)/box.width*500).toFixed(2)},${((rect.top+rect.height/2-box.top)/box.height*145).toFixed(2)}`});
+ byId("order-line").setAttribute("points",pts.join(" "));
 }
-function addChar(id){
-  if(selected.includes(id) || selected.length>=3) return;
-  selected.push(id);
-  document.querySelector(`.char[data-char="${id}"]`).classList.add("selected");
-  renderTrace();
-  if(selected.length===3) resolveRoute();
+function selectChar(id){
+ if(game.phase!=="building"||game.order.includes(id)||game.order.length>=3)return;
+ game.order.push(id);
+ document.querySelector(`[data-char="${id}"].char-button`).classList.add("chosen");render();
 }
-function resetRoute(){
-  selected = [];
-  charEls.forEach(x=>x.classList.remove("selected"));
-  line.setAttribute("points","");
-  actionsEl.innerHTML = "";
-  routeGoal.textContent = "ROUTE / 未選択";
-  routeText.textContent = "3人の順番を選んでください。";
-  resultNote.textContent = "表示される判断目的は、編成・戦況によって変化します。この編成ではBURST / BREAK / SETUPを中心に比較します。";
+function reset(){initGame(game.scene)}
+function start(){if(game.phase!=="building"||game.order.length!==3)return;game.phase="resolving";game.logs.push({title:"ORDER LOCK",body:"発動順を確定。途中で並べ替えず、1人ずつ行動を解決します。"});render()}
+function step(){
+ if(game.phase!=="resolving"||game.index>=3)return;
+ const id=game.order[game.index],c=CHARS[id],idx=game.index,t0=game.time,t1=t0+ACTION_TIME;
+ // At action start, check only states that are still valid.
+ const consumed=game.states.find(s=>s.expires>t0+1e-7&&c.use.includes(s.name));
+ const isShift=!!consumed;
+ if(game.scene==="danger"&&t0 < SCENES.danger.attackAt&&t1>SCENES.danger.attackAt){
+  game.time=SCENES.danger.attackAt;game.phase="hit";game.hit=true;
+  game.logs.push({title:`ACTION ${idx+1} / ${c.name} — 未完了`,body:"着弾時刻が行動完了より先。未完了の消費・付与・FINISHは確定しない。",critical:true});
+  game.logs.push({title:"敵攻撃を受けた（仮想比較）",body:"中断しなかった場合の例。被ダメージの数値は未検証。",critical:true});
+  game.states=liveStates();render();return;
+ }
+ game.time=t1;
+ if(consumed){const i=game.states.indexOf(consumed);game.states.splice(i,1)}
+ // Produce state only on completion; refresh same-state expiration rather than duplicating.
+ game.states=game.states.filter(s=>s.name!==c.state&&s.expires>game.time+1e-7);
+ game.states.push({name:c.state,expires:game.time+DURATION});
+ game.shifts.push(isShift);game.index++;
+ const move=isShift?c.moves[consumed.name]:"通常行動";
+ const fin=game.index===3&&game.shifts[1]&&game.shifts[2];
+ if(fin)game.finish=true;
+ game.logs.push({title:`ACTION ${game.index} / ${c.name} — ${isShift?"SHIFT":"NORMAL"}${fin?" + LINK FINISH":""}`,
+ body:`${consumed?`${consumed.name}を利用 → ${move}`:move} / ${c.state}を付与（t=${game.time.toFixed(1)}s）${fin?" / 2・3人目が連続SHIFT": ""}`,finish:fin});
+ if(game.index===3)game.phase="complete";
+ render();
 }
-function resolveRoute(){
-  let states = [];
-  let acts = [];
-  let shifted = [];
-  selected.forEach((id,idx)=>{
-    const c = chars[id];
-    let consumed = c.consumes.find(s=>states.includes(s));
-    let isShift = !!consumed;
-    if(consumed){
-      states = states.filter(s=>s!==consumed);
-    }
-    const actionName = isShift ? c.shiftNames[consumed] : "通常行動";
-    shifted.push(isShift);
-    // produce after action
-    if(!states.includes(c.produces)) states.push(c.produces);
-    if(states.length>2) states.shift();
-    acts.push({
-      n:idx+1, name:c.name, type:isShift?"SHIFT":"NORMAL",
-      action:actionName, consume:consumed, produce:c.produces
-    });
-  });
-  const finish = shifted[1] && shifted[2];
-  const key = selected.join("-");
-  const ri = routeIntent[key];
-  let intent = ri ? ri.intent : "FLEX";
-  routeGoal.textContent = `ROUTE / ${intent}`;
-  routeText.textContent = selected.map(id=>chars[id].name).join(" → ");
-  actionsEl.innerHTML = acts.map((a,i)=>{
-    const fin = (i===2 && finish) ? `<small class="good">＋ LINK FINISH</small>` : "";
-    return `<div class="action"><strong>${a.n}. ${a.name} / ${a.type}</strong><small>${a.consume?`${a.consume}を利用 → ${a.action}`:`${a.action}`} / ${a.produce}を残す</small>${fin}</div>`;
-  }).join("");
-  const scene = scenes[currentScene];
-  let judgement = "";
-  if(ri){
-    judgement = ri.note + (ri.intent===scene.fav
-      ? ` <span class="good">この局面では特に価値が高い選択肢です。</span>`
-      : ` この局面でも成立しますが、現在は${scene.fav}を優先する理由があります。`);
-  } else {
-    judgement = finish
-      ? "LINK FINISHは成立しますが、このルートは代表3目的には分類していません。"
-      : "LINK FINISHは成立しません。最大連携を見送ってでも、先頭の即応や途中のSHIFTに価値がある局面を想定します。";
-  }
-  resultNote.innerHTML = judgement + `<br>終了時の残存状態：${states.join(" / ") || "なし"}`;
+function brace(){
+ if(game.phase!=="resolving"||game.scene!=="danger"||game.index<1||game.index>=3)return;
+ const deadline=SCENES.danger.attackAt;
+ if(game.time+BRACE_TIME>deadline+1e-7){game.logs.push({title:"中断が間に合わない",body:"判断開始時点から仮の長押し成立までに敵攻撃が着弾する。",critical:true});render();return}
+ const discarded=3-game.index;
+ game.time+=BRACE_TIME;game.phase="braced";game.brace=true;game.states=liveStates();
+ game.logs.push({title:"緊急防御の比較案 / INTERRUPT",body:`未実行${discarded}行動を破棄。既に完了した${game.index}行動の状態は維持。FINISHなし。仮の被ダメージ軽減率50%。`,critical:true});
+ game.finish=false;render();
 }
-charEls.forEach(el=>{
-  el.addEventListener("pointerdown",e=>{
-    if(selected.length===3) resetRoute();
-    isTracing = true;
-    el.setPointerCapture?.(e.pointerId);
-    addChar(el.dataset.char);
-  });
-  el.addEventListener("click",()=>addChar(el.dataset.char));
-});
-traceZone.addEventListener("pointermove",e=>{
-  if(!isTracing || selected.length>=3) return;
-  const hit = document.elementFromPoint(e.clientX,e.clientY);
-  const char = hit?.closest?.(".char");
-  if(char) addChar(char.dataset.char);
-});
-window.addEventListener("pointerup",()=>{isTracing=false});
-document.getElementById("resetBtn").addEventListener("click",resetRoute);
-document.querySelectorAll(".scene-btn").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    currentScene=btn.dataset.scene;
-    document.querySelectorAll(".scene-btn").forEach(x=>x.classList.toggle("active",x===btn));
-    const s=scenes[currentScene];
-    document.getElementById("sceneLabel").textContent=s.label;
-    document.getElementById("warning").textContent=s.warning;
-    document.getElementById("goalTitle").textContent=s.title;
-    document.getElementById("goalText").textContent=s.text;
-    if(selected.length===3) resolveRoute();
-  });
-});
-window.addEventListener("resize",renderTrace);
+function nextStroke(){if(game.phase!=="complete")return;const carry={time:game.time+.5,states:game.states.filter(s=>s.expires>game.time+.5+1e-7)};initGame(game.scene,carry);game.logs.push({title:"NEXT STROKE",body:"0.5秒の準備時間（仮）を挟み、未失効の状態を持ち越しました。1人目のSHIFTはFINISH判定数に含めません。"});render()}
+function render(){
+ const s=SCENES[game.scene];byId("scene-sub").textContent=s.sub;
+ byId("enemy-hp-val").textContent=s.hp+"%";byId("enemy-hp-bar").style.width=s.hp+"%";
+ byId("break-val").textContent=s.br+"%";byId("break-bar").style.width=s.br+"%";
+ byId("scene-description").textContent=s.desc;
+ byId("decision-title").textContent=s.goal+"を考える場面";byId("decision-desc").textContent=s.why;
+ byId("telegraph-tag").textContent=game.scene==="danger"?"予兆割込 / 着弾 t=2.4s（仮）":"敵の予兆あり / 状態は例示";
+ byId("selected-order").textContent=[0,1,2].map(i=>game.order[i]?CHARS[game.order[i]].name:"未選択").join(" → ");
+ byId("intent-value").textContent=game.order.length===3?routeType()+" / "+game.order.map(x=>CHARS[x].name).join("→"):"未入力";
+ byId("actions-done").textContent=game.index+" / 3";
+ byId("shifts-value").textContent=game.shifts.length?game.shifts.map(x=>x?"SHIFT":"通常").join(" → "):"未実行";
+ byId("finish-value").textContent=game.finish?"成立（3人目）":game.phase==="complete"||game.phase==="braced"||game.phase==="hit"?"不成立":"未判定";
+ byId("states-value").textContent=liveStates().length?liveStates().map(x=>x.name+"（残"+(x.expires-game.time).toFixed(1)+"秒）").join(" / "):"なし";
+ byId("time-val").textContent="t = "+game.time.toFixed(2)+"s";
+ for(let i=1;i<=3;i++){let el=byId("dot-"+i);el.className="step-dot"+(game.index>=i?" done":game.phase==="resolving"&&game.index===i-1?" next":"")}
+ byId("start-btn").disabled=game.phase!=="building"||game.order.length!==3;
+ byId("step-btn").disabled=game.phase!=="resolving";
+ byId("brace-btn").disabled=game.phase!=="resolving"||game.scene!=="danger"||game.index<1;
+ byId("reset-btn").textContent="最初からやり直す";
+ let nextBtn=byId("next-stroke-btn");if(nextBtn)nextBtn.disabled=game.phase!=="complete";
+ let status="";
+ if(game.phase==="building")status=game.order.length===3?"3人を選択しました。『連携を開始』で順番を確定します。":"3人の順番を選択してください。";
+ if(game.phase==="resolving")status="順番確定済み。次の行動を解決できます。";
+ if(game.phase==="complete")status="3人の行動が完了。"+(game.finish?"LINK FINISH成立。":"FINISHは不成立。")+" 状態を次の一筆へ持ち越して試せます。";
+ if(game.phase==="braced")status="中断防御の仮想結果。未実行の行動を破棄したため、FINISHなし。";
+ if(game.phase==="hit")status="予兆の着弾が行動完了より先。未完了の効果は確定しない。";
+ if(game.scene==="danger"&&game.phase==="resolving")status+=" 着弾まで残り"+Math.max(0,SCENES.danger.attackAt-game.time).toFixed(2)+"秒（仮）。";
+ byId("live-status").textContent=status;byId("live-status").classList.toggle("warning",game.phase==="hit"||game.phase==="braced");
+ byId("timing-note").textContent=game.scene==="danger"?"予兆開始 t=0.4s / 着弾 t=2.4s。連携は各1.0s、長押し候補0.35s（すべて仮値）。":"行動1回=1.0s、状態持続4.0s、次の一筆への準備0.5s（すべて説明用仮値）。";
+ byId("action-log").innerHTML=game.logs.map(x=>`<div class="log-entry${x.finish?" finish":""}${x.critical?" critical":""}"><strong>${x.title}</strong><span>${x.body}</span></div>`).join("");
+ document.querySelectorAll(".char-button").forEach(b=>{let chosen=game.order.includes(b.dataset.char);b.classList.toggle("chosen",chosen);b.setAttribute("aria-pressed",String(chosen));b.disabled=game.phase!=="building"});
+ renderLine();
+}
+function bind(){
+ document.querySelectorAll(".scene-btn").forEach(btn=>btn.addEventListener("click",()=>initGame(btn.dataset.scene)));
+ document.querySelectorAll(".char-button").forEach(btn=>{
+  btn.addEventListener("pointerdown",()=>{dragging=true;selectChar(btn.dataset.char)});
+  btn.addEventListener("click",()=>selectChar(btn.dataset.char));
+ });
+ window.addEventListener("pointermove",e=>{if(!dragging)return;const target=document.elementFromPoint(e.clientX,e.clientY)?.closest?.(".char-button");if(target)selectChar(target.dataset.char)});
+ window.addEventListener("pointerup",()=>dragging=false);window.addEventListener("pointercancel",()=>dragging=false);
+ byId("start-btn").addEventListener("click",start);byId("step-btn").addEventListener("click",step);byId("brace-btn").addEventListener("click",brace);byId("reset-btn").addEventListener("click",reset);
+ byId("next-stroke-btn").addEventListener("click",nextStroke);
+ window.addEventListener("resize",renderLine);
+}
+// The carry-over control is injected into the existing action area, retaining a no-dependency single HTML file.
+const nextControl=document.createElement("button");nextControl.type="button";nextControl.id="next-stroke-btn";nextControl.className="action-btn";nextControl.textContent="次の一筆へ（状態持越し）";nextControl.disabled=true;byId("reset-btn").before(nextControl);
+bind();initGame();
 </script>
 </body>
 </html>
