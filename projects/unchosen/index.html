@@ -1,12 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#090e17">
-<meta name="description" content="UNCHOSEN｜選んだあとを生きる三人称アクションRPGの企画。選択・未選択未来・Rewriteの代償を、操作可能なルールデモと企画書・仕様書で紹介。">
-<title>UNCHOSEN | Game Planner Project</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
+<meta content="#090e17" name="theme-color"/>
+<meta content="UNCHOSEN｜選んだあとを生きる三人称アクションRPGの企画。選択・未選択未来・Rewriteの代償を、操作可能なルールデモと企画書・仕様書で紹介。" name="description"/>
+<title>UNCHOSEN | ゲームプランナー企画作品</title>
 <style>
 :root{--bg:#080c13;--bg2:#0e1420;--panel:#111b28;--panel2:#161f2b;--ink:#f4f6fa;--soft:#c5cbd6;--muted:#9ea9b9;--line:#293443;--red:#fa6f83;--blue:#83abff;--gold:#edc678;--green:#92d6be;--radius:18px;--max:1160px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--bg);font-family:Inter,'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,system-ui,sans-serif;color:var(--ink);line-height:1.75;overflow-wrap:anywhere}a{color:inherit}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.42}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.wrap{width:min(var(--max),calc(100% - 42px));margin-inline:auto}.skip{position:absolute;top:-90px;left:20px;background:white;color:black;padding:12px;z-index:999}.skip:focus{top:5px}
@@ -23,73 +24,75 @@ nav{position:sticky;top:0;z-index:50;background:rgba(8,12,19,.9);backdrop-filter
 @media(max-width:960px){.hero-grid{grid-template-columns:1fr;min-height:0}.artwork{max-width:630px;width:100%;height:430px;aspect-ratio:auto}.section-head{display:block}.section-head p{margin-top:12px}.demo-frame{grid-template-columns:1fr}.demo-side{border-right:0;border-bottom:1px solid #36455a}.value-grid,.validation-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.wrap{width:min(100% - 26px,var(--max))}.hero-grid{padding-block:53px 58px;gap:27px}.hero h1{font-size:clamp(48px,11.9vw,83px)}.artwork{height:340px;min-height:0}.artnote{font-size:9px}.arttop{display:none}.section{padding-block:62px}.nav-inner{min-height:65px}.navlinks{gap:10px}.navlinks a:not(.nav-primary){display:none}.two,.doc-grid,.value-grid,.validation-grid{grid-template-columns:1fr}.path{grid-template-columns:1fr 1fr}.path .step:last-child{grid-column:1/-1}.route dl{grid-template-columns:80px 1fr}.demo-side,.demo-main{padding:18px}.sac-grid{grid-template-columns:1fr}.sac-card{min-height:auto}.value{min-height:0}.event-description{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.doc{transition:none}}
-</style>
+
+/* 日本語表記統一：長いラベルを折り返して表示する */
+nav a,.pill,.badge,.chip,button { overflow-wrap:anywhere; }</style>
 </head>
 <body>
-<a href="#main" class="skip">本文へ移動する</a>
+<a class="skip" href="#main">本文へ移動する</a>
 <nav aria-label="メインナビゲーション"><div class="wrap nav-inner">
-  <a class="brand" href="../../" aria-label="ポートフォリオ トップへ戻る">UN<span>CHOSEN</span></a>
-  <div class="navlinks"><a href="#concept">CONCEPT</a><a href="#routes">ROUTES</a><a href="#experience">DEMO</a><a href="#validation">STATUS</a><a class="nav-primary" href="#docs">資料を見る ↗</a></div>
+<a aria-label="ポートフォリオ トップへ戻る" class="brand" href="../../">UN<span>CHOSEN</span></a>
+<div class="navlinks"><a href="#concept">企画の狙い</a><a href="#routes">2つの未来</a><a href="#experience">デモ</a><a href="#validation">制作状況</a><a class="nav-primary" href="#docs">資料を見る ↗</a></div>
 </div></nav>
 <main id="main">
 <header class="hero"><div class="wrap hero-grid">
-  <div>
-    <div class="eyebrow">GAME PLANNING PROJECT / THIRD-PERSON ACTION RPG</div>
-    <h1>UNCHOSEN</h1>
-    <h2>未来を選び直すたび、<br><em>自分の一部を失う。</em></h2>
-    <p class="hero-intro">選んだ未来だけでなく、選ばなかった未来も進み続ける。正解を選ぶゲームではなく、<span class="hero-emphasis">自分で選んだ人生を、その後も生きる</span>ゲームの企画。</p>
-    <div class="pill-row"><span class="pill">PS5 / PC［想定］</span><span class="pill">1 PLAYER</span><span class="pill">ACTION RPG［企画段階］</span><span class="pill">CHOICE × CONSEQUENCE</span></div>
-    <div class="buttons"><a class="btn primary" href="#experience">ルールデモを操作する ↓</a><a class="btn secondary" href="#docs">企画書・仕様書を見る ↗</a></div>
-  </div>
-  <div class="artwork" role="img" aria-label="現在の選択が二つの未来へ分かれ、それでも双方の結果が残ることを表す抽象的な図">
-    <div class="arttop">CURRENT / UNCHOSEN</div>
-    <svg viewBox="0 0 510 490" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <defs><radialGradient id="core"><stop stop-color="#f8d7cc" offset="0"/><stop stop-color="#c37788" offset=".42"/><stop stop-color="#6e4a68" offset="1"/></radialGradient><linearGradient id="redpath" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#e8b9ab"/><stop stop-color="#ec6679"/></linearGradient><linearGradient id="bluepath" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#d1d9f4"/><stop stop-color="#608efa"/></linearGradient></defs>
-      <g opacity=".23" fill="none" stroke="#8296b1" stroke-width=".8"><circle cx="255" cy="242" r="165"/><circle cx="255" cy="242" r="115"/><circle cx="255" cy="242" r="69"/><path d="M20 242h470M255 20v450"/></g>
-      <g fill="none" stroke-linecap="round"><path d="M253 242C205 206 176 172 141 122S80 80 51 78" stroke="url(#redpath)" stroke-width="3.5"/><path d="M253 242C289 211 338 181 360 139S417 90 475 77" stroke="url(#bluepath)" stroke-width="3.5"/><path d="M141 122C126 212 164 313 230 373" stroke="#db7188" opacity=".48" stroke-width="2.1" stroke-dasharray="6 9"/><path d="M360 139C391 245 333 333 278 373" stroke="#88b1fd" opacity=".48" stroke-width="2.1" stroke-dasharray="6 9"/></g>
-      <g fill="#f7d6cf"><circle cx="51" cy="78" r="5"/><circle cx="141" cy="122" r="5"/></g><g fill="#9fc0ff"><circle cx="475" cy="77" r="5"/><circle cx="360" cy="139" r="5"/></g>
-      <circle cx="255" cy="242" r="25" fill="url(#core)"/><circle cx="255" cy="242" r="32" fill="none" stroke="#e0a5ad" opacity=".6"/>
-      <g fill="#f2d9e0" font-family="Arial,sans-serif" font-weight="bold" font-size="13" letter-spacing="2"><text x="29" y="52">HOMETOWN</text><text x="375" y="52">COMPANION</text><text x="255" y="426" text-anchor="middle">CONSEQUENCE REMAINS</text></g><text x="255" y="285" text-anchor="middle" font-family="Arial,sans-serif" fill="#ced5e3" font-size="10" letter-spacing="2">CHOICE</text>
-    </svg>
-    <div class="artnote">01 / 選択後も、もう一つの未来は消えない</div><div class="art-caption">SYSTEM CONCEPT VISUAL<br>※ゲーム画面ではありません</div>
-  </div>
+<div>
+<div class="eyebrow">ゲーム企画／三人称アクションRPG</div>
+<h1>UNCHOSEN</h1>
+<h2>未来を選び直すたび、<br/><em>自分の一部を失う。</em></h2>
+<p class="hero-intro">選んだ未来だけでなく、選ばなかった未来も進み続ける。正解を選ぶゲームではなく、<span class="hero-emphasis">自分で選んだ人生を、その後も生きる</span>ゲームの企画。</p>
+<div class="pill-row"><span class="pill">PS5 / PC［想定］</span><span class="pill">1人用</span><span class="pill">アクションRPG［企画段階］</span><span class="pill">重要な選択 × CONSEQUENCE</span></div>
+<div class="buttons"><a class="btn primary" href="#experience">ルールデモを操作する ↓</a><a class="btn secondary" href="#docs">企画書・仕様書を見る ↗</a></div>
+</div>
+<div aria-label="現在の選択が二つの未来へ分かれ、それでも双方の結果が残ることを表す抽象的な図" class="artwork" role="img">
+<div class="arttop">選んだ未来／選ばなかった未来</div>
+<svg aria-hidden="true" preserveaspectratio="xMidYMid meet" viewbox="0 0 510 490">
+<defs><radialgradient id="core"><stop offset="0" stop-color="#f8d7cc"></stop><stop offset=".42" stop-color="#c37788"></stop><stop offset="1" stop-color="#6e4a68"></stop></radialgradient><lineargradient id="redpath" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#e8b9ab"></stop><stop stop-color="#ec6679"></stop></lineargradient><lineargradient id="bluepath" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#d1d9f4"></stop><stop stop-color="#608efa"></stop></lineargradient></defs>
+<g fill="none" opacity=".23" stroke="#8296b1" stroke-width=".8"><circle cx="255" cy="242" r="165"></circle><circle cx="255" cy="242" r="115"></circle><circle cx="255" cy="242" r="69"></circle><path d="M20 242h470M255 20v450"></path></g>
+<g fill="none" stroke-linecap="round"><path d="M253 242C205 206 176 172 141 122S80 80 51 78" stroke="url(#redpath)" stroke-width="3.5"></path><path d="M253 242C289 211 338 181 360 139S417 90 475 77" stroke="url(#bluepath)" stroke-width="3.5"></path><path d="M141 122C126 212 164 313 230 373" opacity=".48" stroke="#db7188" stroke-dasharray="6 9" stroke-width="2.1"></path><path d="M360 139C391 245 333 333 278 373" opacity=".48" stroke="#88b1fd" stroke-dasharray="6 9" stroke-width="2.1"></path></g>
+<g fill="#f7d6cf"><circle cx="51" cy="78" r="5"></circle><circle cx="141" cy="122" r="5"></circle></g><g fill="#9fc0ff"><circle cx="475" cy="77" r="5"></circle><circle cx="360" cy="139" r="5"></circle></g>
+<circle cx="255" cy="242" fill="url(#core)" r="25"></circle><circle cx="255" cy="242" fill="none" opacity=".6" r="32" stroke="#e0a5ad"></circle>
+<g fill="#f2d9e0" font-family="Arial,sans-serif" font-size="13" font-weight="bold" letter-spacing="2"><text x="29" y="52">故郷</text><text x="375" y="52">仲間</text><text text-anchor="middle" x="255" y="426">選んだ結果は残り続ける</text></g><text fill="#ced5e3" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" text-anchor="middle" x="255" y="285">重要な選択</text>
+</svg>
+<div class="artnote">01 / 選択後も、もう一つの未来は消えない</div><div class="art-caption">仕組み 企画の狙い VISUAL<br/>※ゲーム画面ではありません</div>
+</div>
 </div></header>
 <section class="section" id="concept"><div class="wrap">
-  <div class="section-label">01 / CORE EXPERIENCE</div><div class="section-head"><h2>選ぶ瞬間より、<br>選んだあとの人生を設計する。</h2><p>選択前に自分の行動で愛着を作り、結果を受け止めたあとに初めて「やり直すか」を問い直す。物語だけでなく、探索と戦闘にも変化が返ってくる設計。</p></div>
-  <div class="value-grid"><div class="value"><div class="no">DESIGN 01</div><h3>守りたい理由を作る</h3><p>母との避難準備と仲間との共闘。自ら関わった場所や人だからこそ、どちらを選んでも失うものがある。</p></div><div class="value"><div class="no">DESIGN 02</div><h3>結果を生きてから再会</h3><p>自分で選んだCURRENTの戦闘と探索を進め、未選択未来のNPC・RELIC・ECHOに触れて初めてRewriteが解放される。</p></div><div class="value"><div class="no">DESIGN 03</div><h3>選び直すなら代償を払う</h3><p>ロードによる正解探しにはしない。記憶・絆・技などが、Rewrite後の会話や戦闘に実際の影響を残す。</p></div></div>
-  <div class="path" aria-label="ゲームのコアループ"><div class="step"><b>01 / KNOW</b><strong>知る</strong><small>探索・会話・共闘で備える</small></div><div class="step"><b>02 / CHOOSE</b><strong>選ぶ</strong><small>両方を完全には救えない</small></div><div class="step"><b>03 / LIVE</b><strong>生きる</strong><small>選んだCURRENTを進める</small></div><div class="step"><b>04 / ENCOUNTER</b><strong>再会する</strong><small>未選択側の結果に触れる</small></div><div class="step"><b>05 / DECIDE</b><strong>背負う</strong><small>Accept / Rewrite</small></div></div>
+<div class="section-label">01 / 目指すプレイヤー体験</div><div class="section-head"><h2>選ぶ瞬間より、<br/>選んだあとの人生を設計する。</h2><p>選択前に自分の行動で愛着を作り、結果を受け止めたあとに初めて「やり直すか」を問い直す。物語だけでなく、探索と戦闘にも変化が返ってくる設計。</p></div>
+<div class="value-grid"><div class="value"><div class="no">設計 01</div><h3>守りたい理由を作る</h3><p>母との避難準備と仲間との共闘。自ら関わった場所や人だからこそ、どちらを選んでも失うものがある。</p></div><div class="value"><div class="no">設計 02</div><h3>結果を生きてから再会</h3><p>自分で選んだ未来の戦闘と探索を進め、選ばなかった未来の人物の証言・未来の遺物・未来の残響に触れて初めてリライトが解放される。</p></div><div class="value"><div class="no">設計 03</div><h3>選び直すなら代償を払う</h3><p>ロードによる正解探しにはしない。記憶・絆・技などが、リライト後の会話や戦闘に実際の影響を残す。</p></div></div>
+<div aria-label="ゲームのコアループ" class="path"><div class="step"><b>01 / 関係を築く</b><strong>知る</strong><small>探索・会話・共闘で備える</small></div><div class="step"><b>02 / 選ぶ</b><strong>選ぶ</strong><small>両方を完全には救えない</small></div><div class="step"><b>03 / 選択の結果を生きる</b><strong>生きる</strong><small>選んだ未来を進める</small></div><div class="step"><b>04 / 選ばなかった未来との再会</b><strong>再会する</strong><small>未選択側の結果に触れる</small></div><div class="step"><b>05 / DECIDE</b><strong>背負う</strong><small>この未来を生きる / リライト</small></div></div>
 </div></section>
 <section class="section alternate" id="routes"><div class="wrap">
-  <div class="section-label">02 / MIRRORED ROUTES</div><div class="section-head"><h2>どちらを選んでも、<br>そこから人生が続く。</h2><p>以下は企画書v2.0で具体化した1つの重大選択の設計例。本編の探索・戦闘・分岐演出は未実装。</p></div>
-  <div class="two"><article class="route a"><div class="route-tag">ROUTE A / HOMETOWN</div><h3>故郷を守る</h3><dl><dt>LIVE</dt><dd>城門を防衛。準備によって被害を減らせるが、仲間の救援は間に合わず死亡する。</dd><dt>ENCOUNTER</dt><dd>仲間を救った別未来で、故郷が損壊したECHOと再会する。</dd><dt>ACCEPT</dt><dd>仲間の遺品を家族へ届け、仲間のいない戦闘を続ける。</dd><dt>REWRITE例</dt><dd>母との記憶を失ってBへ。プレイヤーは母を覚えているが、主人公は思い出せない。</dd></dl></article>
-  <article class="route b"><div class="route-tag">ROUTE B / COMPANION</div><h3>仲間を救う</h3><dl><dt>LIVE</dt><dd>見張り塔で仲間を救出し共闘。仲間は生存するが、故郷の地区が損壊する。</dd><dt>ENCOUNTER</dt><dd>故郷を守った別未来で、仲間が死亡した痕跡のRELICと再会する。</dd><dt>ACCEPT</dt><dd>仲間と傷ついた故郷へ戻り、避難民や失われた家に向き合う。</dd><dt>REWRITE例</dt><dd>習得済みの上位カウンター技を失ってAへ。守った町で、別の戦い方を探す。</dd></dl></article></div>
-  <div class="inline-note"><b>DESIGN RULE：</b> 探索の努力は失われない。ただし、どれだけ準備しても「故郷と仲間の完全救済」という最適解は存在しない。</div>
+<div class="section-label">02 / 対になる2つの未来</div><div class="section-head"><h2>どちらを選んでも、<br/>そこから人生が続く。</h2><p>以下は企画書v2.0で具体化した1つの重大選択の設計例。本編の探索・戦闘・分岐演出は未実装。</p></div>
+<div class="two"><article class="route a"><div class="route-tag">ルート A / 故郷</div><h3>故郷を守る</h3><dl><dt>選択の結果を生きる</dt><dd>城門を防衛。準備によって被害を減らせるが、仲間の救援は間に合わず死亡する。</dd><dt>選ばなかった未来との再会</dt><dd>仲間を救った別未来で、故郷が損壊した未来の残響と再会する。</dd><dt>この未来を生きる</dt><dd>仲間の遺品を家族へ届け、仲間のいない戦闘を続ける。</dd><dt>リライトの例</dt><dd>母との記憶を失ってBへ。プレイヤーは母を覚えているが、主人公は思い出せない。</dd></dl></article>
+<article class="route b"><div class="route-tag">ルート B / 仲間</div><h3>仲間を救う</h3><dl><dt>選択の結果を生きる</dt><dd>見張り塔で仲間を救出し共闘。仲間は生存するが、故郷の地区が損壊する。</dd><dt>選ばなかった未来との再会</dt><dd>故郷を守った別未来で、仲間が死亡した痕跡の未来の遺物と再会する。</dd><dt>この未来を生きる</dt><dd>仲間と傷ついた故郷へ戻り、避難民や失われた家に向き合う。</dd><dt>リライトの例</dt><dd>習得済みの上位カウンター技を失ってAへ。守った町で、別の戦い方を探す。</dd></dl></article></div>
+<div class="inline-note"><b>設計上のルール：</b> 探索の努力は失われない。ただし、どれだけ準備しても「故郷と仲間の完全救済」という最適解は存在しない。</div>
 </div></section>
 <section class="section" id="worldflag"><div class="wrap">
-  <div class="section-label">03 / WORLD FLAG MATRIX</div><div class="section-head"><h2>行動は、結果の形を変える。</h2><p>避難路の発見（E）と鍛冶師の救助（F）の2フラグを組み合わせ、A/Bそれぞれの結果に差を作る。下記の8ケースは設計例で、実測値ではない。</p></div>
-  <div class="table-scroll"><table aria-label="探索フラグと分岐の8ケース"><thead><tr><th>E / F</th><th>A 故郷を守る</th><th>B 仲間を救う</th></tr></thead><tbody><tr><th>0 / 0</th><td>基本防衛戦。住民被害も発生する。</td><td>故郷が損壊し、避難民が発生する。</td></tr><tr><th>1 / 0</th><td>地下避難路から避難できた住民が増える。</td><td>避難を完了できた住民が増える。</td></tr><tr><th>0 / 1</th><td>装備強化により守備隊の防衛が安定する。</td><td>守備隊の抵抗により損壊規模が軽減する。</td></tr><tr><th>1 / 1</th><td>避難と装備両方が機能し、住民の会話も変わる。</td><td>避難成功と被害軽減が重なり、復興会話も変化する。</td></tr></tbody></table></div>
-  <div class="table-note">固定結果：Aでは仲間死亡、Bでは仲間生存・故郷損壊。表中のE/Fはプレイ結果ではなく、設計時のケース分け。</div>
+<div class="section-label">03 / 世界の状態 FLAG 一覧</div><div class="section-head"><h2>行動は、結果の形を変える。</h2><p>避難路の発見（E）と鍛冶師の救助（F）の2フラグを組み合わせ、A/Bそれぞれの結果に差を作る。下記の8ケースは設計例で、実測値ではない。</p></div>
+<div class="table-scroll"><table aria-label="探索フラグと分岐の8ケース"><thead><tr><th>E / F</th><th>A 故郷を守る</th><th>B 仲間を救う</th></tr></thead><tbody><tr><th>0 / 0</th><td>基本防衛戦。住民被害も発生する。</td><td>故郷が損壊し、避難民が発生する。</td></tr><tr><th>1 / 0</th><td>地下避難路から避難できた住民が増える。</td><td>避難を完了できた住民が増える。</td></tr><tr><th>0 / 1</th><td>装備強化により守備隊の防衛が安定する。</td><td>守備隊の抵抗により損壊規模が軽減する。</td></tr><tr><th>1 / 1</th><td>避難と装備両方が機能し、住民の会話も変わる。</td><td>避難成功と被害軽減が重なり、復興会話も変化する。</td></tr></tbody></table></div>
+<div class="table-note">固定結果：Aでは仲間死亡、Bでは仲間生存・故郷損壊。表中のE/Fはプレイ結果ではなく、設計時のケース分け。</div>
 </div></section>
 <section class="section alternate demo" id="experience"><div class="wrap">
-  <div class="section-label">04 / INTERACTIVE RULE DEMO</div><div class="section-head"><h2>自分なら、<br>どちらを選ぶ？</h2><p>操作可能なシナリオ・状態遷移の試作。チェック・選択・再会・代償の順を体験できる。<strong>三人称アクションRPG本編ではなく、実際の戦闘や探索は含まれない。</strong></p></div>
-  <div class="demo-frame"><div class="demo-side">
-    <div class="micro">PREPARATION / 設計用トグル</div><h3>選択前の準備</h3><div class="setup"><div class="help">本編の探索に相当する結果を、ここではチェックボックスで代用している。</div><label class="checkline"><input id="flagEvac" type="checkbox" checked><span><b>地下避難路を発見した</b><br><span class="help">E = EVAC_ROUTE_FOUND</span></span></label><label class="checkline"><input id="flagForge" type="checkbox"><span><b>鍛冶師を救助した</b><br><span class="help">F = FORGE_SUPPORT</span></span></label></div>
-    <div class="micro">MAJOR CHOICE / どちらを選ぶか</div><div class="select-route" role="radiogroup" aria-label="重大選択"><label class="option"><input type="radio" name="route" value="home" checked><span><b>A / 故郷を守る</b><small>城門の防衛に向かう</small></span></label><label class="option"><input type="radio" name="route" value="friend"><span><b>B / 仲間を救う</b><small>見張り塔の救援に向かう</small></span></label></div>
-    <button class="wide-btn" id="commitChoice">この選択を確定する</button><button class="wide-btn ghost" id="reset" style="margin-top:10px">最初から試す ↺</button><p class="side-warning">※ゲーム本編では確定前に確認・保存を行い、通常ロードで重大選択を巻き戻せない想定。</p>
-  </div><div class="demo-main"><div class="panel-header"><strong id="stateTitle">DECISION / PREPARATION</strong><span class="counter">RULE DEMO · v2.0</span></div><div class="statusbar" aria-label="体験の進行状況"><span class="current" data-step="0">CHOOSE</span><span data-step="1">LIVE</span><span data-step="2">ENCOUNTER</span><span data-step="3">SACRIFICE</span><span data-step="4">AFTERMATH</span></div><div id="demoOutput" aria-live="polite" aria-atomic="true"></div><div class="log" id="demoLog">準備フラグとルートを決めて「この選択を確定する」を押してください。</div></div></div>
-  <div class="legend"><span>実装済み：選択・表示の状態遷移</span><span>構想：探索・戦闘・NPC遭遇・ゲーム保存</span><span>未検証：感情変化・面白さ</span></div>
+<div class="section-label">04 / INTERACTIVE ルール デモ</div><div class="section-head"><h2>自分なら、<br/>どちらを選ぶ？</h2><p>操作可能なシナリオ・状態遷移の試作。チェック・選択・再会・代償の順を体験できる。<strong>三人称アクションRPG本編ではなく、実際の戦闘や探索は含まれない。</strong></p></div>
+<div class="demo-frame"><div class="demo-side">
+<div class="micro">PREPARATION / 設計用トグル</div><h3>選択前の準備</h3><div class="setup"><div class="help">本編の探索に相当する結果を、ここではチェックボックスで代用している。</div><label class="checkline"><input checked="" id="flagEvac" type="checkbox"/><span><b>地下避難路を発見した</b><br/><span class="help">E = EVAC_ROUTE_FOUND</span></span></label><label class="checkline"><input id="flagForge" type="checkbox"/><span><b>鍛冶師を救助した</b><br/><span class="help">F = FORGE_SUPPORT</span></span></label></div>
+<div class="micro">MAJOR 重要な選択 / どちらを選ぶか</div><div aria-label="重大選択" class="select-route" role="radiogroup"><label class="option"><input checked="" name="route" type="radio" value="home"/><span><b>A / 故郷を守る</b><small>城門の防衛に向かう</small></span></label><label class="option"><input name="route" type="radio" value="friend"/><span><b>B / 仲間を救う</b><small>見張り塔の救援に向かう</small></span></label></div>
+<button class="wide-btn" id="commitChoice">この選択を確定する</button><button class="wide-btn ghost" id="reset" style="margin-top:10px">最初から試す ↺</button><p class="side-warning">※ゲーム本編では確定前に確認・保存を行い、通常ロードで重大選択を巻き戻せない想定。</p>
+</div><div class="demo-main"><div class="panel-header"><strong id="stateTitle">DECISION / PREPARATION</strong><span class="counter">ルール デモ · v2.0</span></div><div aria-label="体験の進行状況" class="statusbar"><span class="current" data-step="0">選ぶ</span><span data-step="1">選択の結果を生きる</span><span data-step="2">選ばなかった未来との再会</span><span data-step="3">リライトの代償</span><span data-step="4">選択の結果を生きる</span></div><div aria-atomic="true" aria-live="polite" id="demoOutput"></div><div class="log" id="demoLog">準備フラグとルートを決めて「この選択を確定する」を押してください。</div></div></div>
+<div class="legend"><span>実装済み：選択・表示の状態遷移</span><span>構想：探索・戦闘・NPC遭遇・ゲーム保存</span><span>未検証：感情変化・面白さ</span></div>
 </div></section>
 <section class="section" id="validation"><div class="wrap">
-  <div class="section-label">05 / PRODUCTION &amp; VALIDATION</div><div class="section-head"><h2>構想と、確かめられたことを分ける。</h2><p>応募書類では、作ったものを大きく見せるよりも、現在地と未解決の問題を正確に説明する。</p></div>
-  <div class="validation-grid"><div class="vcard"><div class="micro">01 / INTERACTIVE</div><h3>Web上で動作する部分</h3><ul><li>2つの重大選択と4種類のWorldFlag組合せ</li><li>LIVE・結果遭遇後にのみRewriteが解放される状態遷移</li><li>Rewrite候補の選択と喪失後の文章差分（設計例）</li></ul></div><div class="vcard"><div class="micro">02 / GAME DESIGN</div><h3>企画・仕様段階</h3><ul><li>三人称アクションRPG本編、探索・共闘・戦闘</li><li>分岐状態、NPC・RELIC・ECHO、戦闘スキルの喪失</li><li>ゲーム内Save、候補抽出ロジック、ボス・分岐演出</li></ul></div><div class="vcard"><div class="micro">03 / TEST TARGET</div><h3>第三者検証はこれから</h3><ul><li>両方を守りたい理由を事前の操作で作れるか</li><li>WorldFlagで探索努力を実感できるか</li><li>AcceptとRewriteに同程度の納得感があるか</li><li>代償が「痛いが納得できる」選択になるか</li></ul></div></div>
-  <div class="inline-note"><b>制作・検証上の注意：</b> ここに掲載している数値、台詞、分岐の変化は設計例。第三者のプレイテスト結果や、完成したゲーム画面ではありません。</div>
+<div class="section-label">05 / PRODUCTION &amp; VALIDATION</div><div class="section-head"><h2>構想と、確かめられたことを分ける。</h2><p>応募書類では、作ったものを大きく見せるよりも、現在地と未解決の問題を正確に説明する。</p></div>
+<div class="validation-grid"><div class="vcard"><div class="micro">01 / INTERACTIVE</div><h3>Web上で動作する部分</h3><ul><li>2つの重大選択と4種類の行動による世界の変化組合せ</li><li>選択の結果を生きる・結果遭遇後にのみリライトが解放される状態遷移</li><li>リライト候補の選択と喪失後の文章差分（設計例）</li></ul></div><div class="vcard"><div class="micro">02 / GAME 設計</div><h3>企画・仕様段階</h3><ul><li>三人称アクションRPG本編、探索・共闘・戦闘</li><li>分岐状態、人物の証言・未来の遺物・未来の残響、戦闘スキルの喪失</li><li>ゲーム内Save、候補抽出ロジック、ボス・分岐演出</li></ul></div><div class="vcard"><div class="micro">03 / 検証予定</div><h3>第三者検証はこれから</h3><ul><li>両方を守りたい理由を事前の操作で作れるか</li><li>行動による世界の変化で探索努力を実感できるか</li><li>この未来を生きる選択とリライトに同程度の納得感があるか</li><li>代償が「痛いが納得できる」選択になるか</li></ul></div></div>
+<div class="inline-note"><b>制作・検証上の注意：</b> ここに掲載している数値、台詞、分岐の変化は設計例。第三者のプレイテスト結果や、完成したゲーム画面ではありません。</div>
 </div></section>
 <section class="section alternate" id="docs"><div class="wrap">
-  <div class="section-label">06 / DOCUMENTS</div><div class="section-head"><h2>企画意図から、実装条件まで。</h2><p>同じ設計v2.0を、企画書では体験、仕様書では状態・制約・例外として整理。どちらも制作中のレビュー版。</p></div>
-  <div class="doc-grid"><a class="doc" href="../../documents/UNCHOSEN_Proposal.pdf" target="_blank" rel="noopener"><small>GAME PROPOSAL · 10 PAGES · v2.0</small><h3>企画書を読む ↗</h3><p>コンセプト／両ルートの体験例／8ケースのWorldFlag／Rewriteの代償／検証方針</p><div class="read">PDFを開く　→</div></a><a class="doc" href="../../documents/UNCHOSEN_Specification.pdf" target="_blank" rel="noopener"><small>GAME SPECIFICATION · 23 PAGES · v2.0</small><h3>仕様書を読む ↗</h3><p>入力と状態／ルート・分岐判定／代償候補の有効性／セーブ・UI／QA・未実装範囲</p><div class="read">PDFを開く　→</div></a></div>
-  <p class="docs-caption">このページはゲームプランナー志望の個人企画紹介です。Webデモはルールの一部を表現するもので、ゲーム本編の完成品ではありません。</p>
+<div class="section-label">06 / 企画書・仕様書</div><div class="section-head"><h2>企画意図から、実装条件まで。</h2><p>同じ設計v2.0を、企画書では体験、仕様書では状態・制約・例外として整理。どちらも制作中のレビュー版。</p></div>
+<div class="doc-grid"><a class="doc" href="../../documents/UNCHOSEN_Proposal.pdf" rel="noopener" target="_blank"><small>ゲーム企画書 · 全10ページ · v2.0</small><h3>企画書を読む ↗</h3><p>コンセプト／両ルートの体験例／8ケースの行動による世界の変化／リライトの代償／検証方針</p><div class="read">PDFを開く　→</div></a><a class="doc" href="../../documents/UNCHOSEN_Specification.pdf" rel="noopener" target="_blank"><small>ゲーム仕様書 · 全23ページ · v2.0</small><h3>仕様書を読む ↗</h3><p>入力と状態／ルート・分岐判定／代償候補の有効性／セーブ・画面／品質確認・未実装範囲</p><div class="read">PDFを開く　→</div></a></div>
+<p class="docs-caption">このページはゲームプランナー志望の個人企画紹介です。Webデモはルールの一部を表現するもので、ゲーム本編の完成品ではありません。</p>
 </div></section>
-</main><footer><div class="wrap"><span>© 2026 Taiki Tokura · UNCHOSEN / Game Planner Portfolio</span><span><a href="../../">PORTFOLIO TOP</a>　 ·　 <a href="../linkshift/">LINKSHIFT</a>　 ·　 <a href="../unlearn/">UNLEARN</a></span></div></footer>
+</main><footer><div class="wrap"><span>© 2026 Taiki Tokura · UNCHOSEN / ゲームプランナー作品集</span><span><a href="../../">PORTFOLIO トップ</a>　 ·　 <a href="../linkshift/">LINKSHIFT</a>　 ·　 <a href="../unlearn/">UNLEARN</a></span></div></footer>
 <script>
 (()=>{
 'use strict';
@@ -107,21 +110,21 @@ return(e&&f)?'避難成功と被害軽減が重なり、復興会話が変化す
 function baseOutcome(route){return route==='home'?'城門の防衛を選んだ。故郷は守られるが、塔にいた仲間への救援は間に合わず死亡する。':'見張り塔へ向かい、仲間を救出して共闘する。仲間は生存するが、故郷の地区は損壊する。'}
 function encounterText(route){return route==='home'?'ECHO：別の未来では仲間が生きていた。しかし、故郷の街並みは傷つき、避難民の声が響く。':'RELIC：故郷を守った別の未来で、仲間が遺した壊れた武器と最期の痕跡が浮かび上がる。'}
 function acceptText(route){return route==='home'?'仲間の遺品を家族へ届け、失った仲間のいないまま次の戦闘に向かう。':'仲間と共に傷ついた故郷を歩き、失われた家や避難民に向き合いながら進む。'}
-function candidateData(route){return route==='home'?[{id:'memory',title:'母との記憶',desc:'仲間を救った新CURRENTで、母との会話・回想が失われる。'},{id:'bond',title:'仲間との絆',desc:'仲間は救えるが、連携と専用会話を失う。'},{id:'emotion',title:'恐怖の感情',desc:'威圧怯みへの耐性は得るが、危険察知の補助を失う。'}]:[{id:'skill',title:'上位カウンター技',desc:'使い慣れた反撃が使えず、通常攻撃・回避で戦い直す。'},{id:'memory',title:'母との記憶',desc:'故郷を守ったあと、母に会っても思い出せない。'},{id:'emotion',title:'恐怖の感情',desc:'威圧怯みへの耐性は得るが、危険察知の補助を失う。'}]}
+function candidateData(route){return route==='home'?[{id:'memory',title:'母との記憶',desc:'仲間を救った新しい未来で、母との会話・回想が失われる。'},{id:'bond',title:'仲間との絆',desc:'仲間は救えるが、連携と専用会話を失う。'},{id:'emotion',title:'恐怖の感情',desc:'威圧怯みへの耐性は得るが、危険察知の補助を失う。'}]:[{id:'skill',title:'上位カウンター技',desc:'使い慣れた反撃が使えず、通常攻撃・回避で戦い直す。'},{id:'memory',title:'母との記憶',desc:'故郷を守ったあと、母に会っても思い出せない。'},{id:'emotion',title:'恐怖の感情',desc:'威圧怯みへの耐性は得るが、危険察知の補助を失う。'}]}
 function sacrificeText(route,id){if(id==='memory')return '母「無事だったのね」／主人公「……あなたは？」。プレイヤーは母を覚えているが、主人公の回想は戻らない。';if(id==='bond')return '仲間は救えた。しかし、以前の連携技と専用会話は使えず、昔と同じ関係には戻れない。';if(id==='skill')return '装備していた上位カウンター技は失われた。基礎の移動・通常攻撃・回避を保ち、別の立ち回りを考える。';return '主人公は恐怖による威圧怯みを受けにくくなるが、危険察知の補助が弱まる。'}
 function renderHead(label,title,desc,icon){appendText(area,'div','micro',label);appendText(area,'div','event-icon',icon);appendText(area,'h3','event-title',title);appendText(area,'p','event-description',desc)}
 function item(title,desc){const li=el('li');appendText(li,'b','',title+'　');li.appendChild(document.createTextNode(desc));area.querySelector('.event-list').appendChild(li)}
 function list(){const ul=el('ul','event-list');area.appendChild(ul);return ul}
 function actions(){const a=el('div','result-actions');area.appendChild(a);return a}
-function updateStatus(){document.querySelectorAll('[data-step]').forEach(x=>{x.classList.toggle('current',Number(x.dataset.step)===state.step)});$('stateTitle').textContent=['CHOICE / INFORMATION','LIVE / CURRENT','ENCOUNTER / RESULT SEEN','REWRITE / CANDIDATES','AFTERMATH / CURRENT'][state.step];const lock=state.step!==0;$('commitChoice').disabled=lock;flagEvac.disabled=lock;flagForge.disabled=lock;routeInputs.forEach(x=>x.disabled=lock)}
+function updateStatus(){document.querySelectorAll('[data-step]').forEach(x=>{x.classList.toggle('current',Number(x.dataset.step)===state.step)});$('stateTitle').textContent=['重要な選択／事前に分かる情報','選択の結果を生きる／選んだ未来','選ばなかった未来との再会／結果確認済み','リライト／代償の候補','選択の結果を生きる／選んだ未来'][state.step];const lock=state.step!==0;$('commitChoice').disabled=lock;flagEvac.disabled=lock;flagForge.disabled=lock;routeInputs.forEach(x=>x.disabled=lock)}
 function render(){updateStatus();area.replaceChildren();const r=state.route,e=state.flags.e,f=state.flags.f;
  if(state.step===0){renderHead('KNOW → CHOOSE','二つの危機は同時に起きている。','城門と見張り塔のどちらにも自分の力が必要だ。得られた情報を頼りに、どちらへ向かうか決める。どちらも完全には救えない。','◇');list();item('分かっていること','時間と距離の制約／避難路と装備の準備状況。');item('まだ分からないこと','選ばなかった側の最終的な生死・損壊の全容。');item('現在の準備',`E=${e} / F=${f}。分岐後の被害の形に反映される。`)}
- if(state.step===1){renderHead('CURRENT / LIVE',labelRoute(r)+'、その後。',baseOutcome(r),'◈');list();item('WorldFlag の結果',flagLine(r,e,f));item('ゲーム本編の想定',r==='home'?'城門防衛の戦闘・被害後の町を探索する。':'仲間救出の戦闘・故郷へ戻ったあとの探索を行う。');item('Webデモの範囲','ここでは戦闘・探索を文章で代用する。');const a=actions();a.appendChild(button('未選択未来の結果と再会する →',()=>changeStep(2),true))}
- if(state.step===2){renderHead('RESULT SEEN = TRUE','選ばなかった未来も、進んでいた。',encounterText(r),'◉');list();item('結果遭遇',r==='home'?'別未来の故郷の傷をECHOとして目撃した。':'別未来の仲間の最期の痕跡をRELICとして目撃した。');item('RewriteAvailable','この遭遇の完了により初めてtrue。次のMajor Choiceまでが選び直せる期間。');const a=actions();a.appendChild(button('この人生を進む（デモ表示）',()=>{state.sacrifice=null;changeStep(4)},false));a.appendChild(button('Rewriteの代償を考える →',()=>changeStep(3),true));appendText(area,'p','help','本編ではAccept専用の確定ボタンは置かない。デモ上の「進む」はAftermathを表示するための操作。')}
- if(state.step===3){renderHead('REWRITE / SAMPLE CANDIDATES','未来を変えるなら、何を失う？','結果との再会後にのみ提示される代償。下の3候補はこのシナリオ用に設計した例であり、履歴からの候補抽出エンジンは未実装。','✧');let choices=el('div','sac-grid');area.appendChild(choices);const data=candidateData(r);for(const c of data){const b=el('button','sac-card'+(state.sacrifice===c.id?' selected':''));b.type='button';b.setAttribute('aria-pressed',String(state.sacrifice===c.id));appendText(b,'b','',c.title);appendText(b,'small','',c.desc);b.addEventListener('click',()=>{state.sacrifice=c.id;render();});choices.appendChild(b)}let a=actions();a.appendChild(button('遭遇後の画面に戻る',()=>changeStep(2),false));const confirm=button('この代償でRewriteする →',()=>changeStep(4),true);confirm.disabled=!state.sacrifice;a.appendChild(confirm);appendText(area,'p','help','ゲーム本編では確定前に不可逆性を警告し、SaveCommitで記録する。デモでは保存されない。')}
- if(state.step===4){if(state.sacrifice){const newer=otherRoute(r);renderHead('NEW CURRENT / REWRITE USED',labelRoute(newer)+'へ、人生を書き換えた。','代償を払って別の選択をした。しかし、以前のCURRENTはUNCHOSENとして記録に残る。やり直しは無償ではない。','✦');list();item('NEW CURRENT',baseOutcome(newer));item('WorldFlag の影響',flagLine(newer,e,f));item('失われたもの',sacrificeText(newer,state.sacrifice));item('旧CURRENT',labelRoute(r)+'の結果も、消えずに残る。');item('このChoiceのRewrite','使用済み。このMajor Choiceで再びRewriteすることはできない。')}else{renderHead('ACCEPT / AFTERMATH','その人生を、生き続ける。',acceptText(r),'✢');list();item('選択の結果',baseOutcome(r));item('WorldFlag の影響',flagLine(r,e,f));item('本編のルール','明示的なAccept確定ボタンではなく、CURRENTを次へ進める行動がAcceptとなる。')}const a=actions();a.appendChild(button('別の選択も試す ↺',reset,false));appendText(area,'p','help','※ここでの進行は表示用の擬似体験であり、分岐データの永続保存・戦闘操作は未実装。')}
+ if(state.step===1){renderHead('選んだ未来／選択の結果を生きる',labelRoute(r)+'、その後。',baseOutcome(r),'◈');list();item('行動による世界の変化',flagLine(r,e,f));item('ゲーム本編の想定',r==='home'?'城門防衛の戦闘・被害後の町を探索する。':'仲間救出の戦闘・故郷へ戻ったあとの探索を行う。');item('Webデモの範囲','ここでは戦闘・探索を文章で代用する。');const a=actions();a.appendChild(button('選ばなかった未来と再会する →',()=>changeStep(2),true))}
+ if(state.step===2){renderHead('選ばなかった未来と再会した','選ばなかった未来も、進んでいた。',encounterText(r),'◉');list();item('結果遭遇',r==='home'?'別の未来の故郷の傷を「未来の残響」として目撃した。':'別の未来の仲間の最期の痕跡を「未来の遺物」として目撃した。');item('リライトできるかどうか','この遭遇の完了により初めてtrue。次のMajor Choiceまでが選び直せる期間。');const a=actions();a.appendChild(button('この未来を生きる（デモ表示）',()=>{state.sacrifice=null;changeStep(4)},false));a.appendChild(button('Rewriteの代償を考える →',()=>changeStep(3),true));appendText(area,'p','help','本編ではAccept専用の確定ボタンは置かない。デモ上の「進む」はAftermathを表示するための操作。')}
+ if(state.step===3){renderHead('リライト／代償の候補（例）','未来を変えるなら、何を失う？','結果との再会後にのみ提示される代償。下の3候補はこのシナリオ用に設計した例であり、履歴からの候補抽出エンジンは未実装。','✧');let choices=el('div','sac-grid');area.appendChild(choices);const data=candidateData(r);for(const c of data){const b=el('button','sac-card'+(state.sacrifice===c.id?' selected':''));b.type='button';b.setAttribute('aria-pressed',String(state.sacrifice===c.id));appendText(b,'b','',c.title);appendText(b,'small','',c.desc);b.addEventListener('click',()=>{state.sacrifice=c.id;render();});choices.appendChild(b)}let a=actions();a.appendChild(button('遭遇後の画面に戻る',()=>changeStep(2),false));const confirm=button('この代償でRewriteする →',()=>changeStep(4),true);confirm.disabled=!state.sacrifice;a.appendChild(confirm);appendText(area,'p','help','ゲーム本編では確定前に不可逆性を警告し、SaveCommitで記録する。デモでは保存されない。')}
+ if(state.step===4){if(state.sacrifice){const newer=otherRoute(r);renderHead('選び直した後の未来／リライト済み',labelRoute(newer)+'へ、人生を書き換えた。','代償を払って別の選択をした。しかし、選び直す前の未来はUNCHOSENとして記録に残る。やり直しは無償ではない。','✦');list();item('選び直した後の未来',baseOutcome(newer));item('行動による世界の変化',flagLine(newer,e,f));item('失われたもの',sacrificeText(newer,state.sacrifice));item('選び直す前の未来',labelRoute(r)+'の結果も、消えずに残る。');item('このChoiceのRewrite','使用済み。このMajor Choiceで再びRewriteすることはできない。')}else{renderHead('ACCEPT / AFTERMATH','その人生を、生き続ける。',acceptText(r),'✢');list();item('選択の結果',baseOutcome(r));item('行動による世界の変化',flagLine(r,e,f));item('本編のルール','明示的なAccept確定ボタンではなく、CURRENTを次へ進める行動がAcceptとなる。')}const a=actions();a.appendChild(button('別の選択も試す ↺',reset,false));appendText(area,'p','help','※ここでの進行は表示用の擬似体験であり、分岐データの永続保存・戦闘操作は未実装。')}
 }
-function changeStep(n){state.step=n;log.innerHTML='';appendText(log,'strong','',`MODE: ${['CHOOSE','LIVE','ENCOUNTER','SACRIFICE','AFTERMATH'][n]}　/　`);log.appendChild(document.createTextNode(`${labelRoute(state.route)} ／ E:${state.flags.e}・F:${state.flags.f} ／ ResultSeen:${n>=2?'true':'false'} ／ RewriteAvailable:${n>=2&&n<=3?'true':'false'}`));render()}
+function changeStep(n){state.step=n;log.innerHTML='';appendText(log,'strong','',`進行状態：${['選択','結果体験','未来との再会','代償の選択','その後'][n]}　/　`);log.appendChild(document.createTextNode(`${labelRoute(state.route)} ／ E:${state.flags.e}・F:${state.flags.f} ／ 再会済み:${n>=2?'true':'false'} ／ リライト可能:${n>=2&&n<=3?'true':'false'}`));render()}
 function reset(){state.step=0;state.sacrifice=null;state.route=currentRoute();state.flags={e:+flagEvac.checked,f:+flagForge.checked};changeStep(0)}
 $('commitChoice').addEventListener('click',()=>{state.route=currentRoute();state.flags={e:+flagEvac.checked,f:+flagForge.checked};state.sacrifice=null;changeStep(1)});
 $('reset').addEventListener('click',reset);
